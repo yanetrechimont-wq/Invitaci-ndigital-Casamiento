@@ -1,115 +1,525 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f8f3e9">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f3e9">
 <title>Luiggi &amp; Melany | Nuestra boda</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
 <style>
-:root{--paper:#fbf8f1;--gold:#b89552;--navy:#234b78;--ink:#51483f;--floral:url("floral_borde_luiggi_melany.jpg")}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f7f1e7;color:var(--ink);font-family:Montserrat,Arial,sans-serif}body.locked{overflow:hidden}
-.page{position:relative;isolation:isolate;overflow:hidden;min-height:88vh;padding:66px 22px 76px;background:linear-gradient(145deg,#fffdf8,#f4eee2)}
-.page:before{content:"";position:absolute;inset:0;z-index:1;background-image:var(--floral);background-size:100% 100%;background-position:center;background-repeat:no-repeat;opacity:.96;-webkit-mask-image:radial-gradient(ellipse at center,transparent 0 43%,#000 69%);mask-image:radial-gradient(ellipse at center,transparent 0 43%,#000 69%);pointer-events:none}
-.page:after{content:"";position:absolute;inset:13px;border:1px solid #c5a15b;box-shadow:inset 0 0 0 3px #fffdf8,inset 0 0 0 4px #dfc58e;pointer-events:none;z-index:0}.content{position:relative;z-index:2;max-width:760px;margin:auto;text-align:center}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;color:var(--navy);font-weight:500}h1{font-size:clamp(3.5rem,12vw,6.3rem);line-height:.95;margin:22px 0}h2{font-size:clamp(2.4rem,8vw,4rem);margin:8px 0 20px}h3{font-size:1.8rem;margin:8px 0}.script{font-family:"Great Vibes",cursive;color:var(--gold);font-size:clamp(2.5rem,8vw,4rem)}.motto{font-size:clamp(1.8rem,5vw,2.5rem)!important;margin-top:12px!important}.gold{color:var(--gold)}.eyebrow{font-size:.72rem;line-height:1.8;letter-spacing:.19em;text-transform:uppercase;color:var(--navy)}.invitation-heading{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(2.65rem,8.8vw,4.7rem);line-height:.98;letter-spacing:.012em;color:#234b78;font-weight:500;margin:0 auto 22px;max-width:680px;text-shadow:0 1px 0 #fff,0 2px 10px #234b7812}.couple-names{font-family:"Great Vibes",cursive!important;color:#b89552!important;font-size:clamp(4.4rem,15vw,7rem)!important;line-height:.9!important;font-weight:400!important;text-shadow:0 2px 0 #fff,0 4px 15px #a8874a35;margin:22px 0!important}.intro{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.4rem;line-height:1.5;color:var(--navy)}.date{font-size:.88rem;letter-spacing:.19em;text-transform:uppercase;color:var(--navy);margin:22px 0}.divider{width:95px;height:1px;background:var(--gold);margin:25px auto}
-.photo{display:block;width:min(100%,170px);max-height:190px;object-fit:cover;margin:24px auto;border:7px solid #fffaf5;outline:1px solid var(--gold);box-shadow:0 12px 32px #503b3022}
-.event-grid{display:grid;grid-template-columns:1fr;gap:18px;max-width:650px;margin:28px auto}.event{background:#fffaf5ed;border:1px solid #c8aa76;padding:24px 18px;box-shadow:0 8px 24px #503b3012;position:relative;z-index:2}.event .time{font-family:"Cormorant Garamond",serif;color:var(--gold);font-size:2rem}.event-icon{width:34px;height:34px;display:block;margin:0 auto 8px;color:#b89552}.event-icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.event h3{margin:5px 0 8px}.event p{font-size:.88rem;line-height:1.7;color:#4c5e76}.event a{display:inline-block;color:var(--navy);font-size:.72rem;letter-spacing:.1em;text-decoration:none;border:1px solid var(--gold);border-radius:24px;background:#fffdf8;padding:10px 15px}.quote{font-family:"Cormorant Garamond",serif;font-size:1.45rem;line-height:1.55;max-width:590px;margin:24px auto;color:var(--navy)}.dress-card,.gift-card{max-width:570px;margin:22px auto;padding:24px 18px;background:#fffaf5ed;border:1px solid #c8aa76;position:relative;z-index:2;box-shadow:0 8px 24px #503b3010}.dress-card p,.gift-card p{line-height:1.7;color:var(--navy)}.gift-image{width:min(68%,205px);max-height:220px;object-fit:contain;background:#fffaf5;padding:8px;border:1px solid #c8aa76;margin:18px auto}.whatsapp{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:14px 22px;border-radius:40px;background:#1d6d54;color:white;text-decoration:none;font-size:.78rem;letter-spacing:.08em;box-shadow:0 6px 18px #173e3025}.whatsapp svg{width:22px;height:22px;fill:currentColor}.footer{font-family:"Great Vibes",cursive;color:var(--gold);font-size:2.8rem;margin-top:28px}.final-welcome{font-family:"Great Vibes",cursive;color:var(--navy);font-size:clamp(3rem,10vw,4.4rem);margin:28px 0 8px;text-shadow:0 1px #fff}
-.music-control{position:fixed;right:14px;bottom:14px;z-index:25;border:1px solid var(--gold);background:#b89552;color:white;border-radius:30px;padding:11px 15px;font-size:.7rem}
-
-/* ===== NUEVA PORTADA ESTILO VIDEO: SOBRE CREMA CON MARIPOSA ===== */
-.cover{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:0;background:#f6efe2;transition:opacity .9s ease,visibility .9s ease;overflow:hidden}
-.cover.hidden{opacity:0;visibility:hidden;pointer-events:none}
-.cover-bg{position:absolute;inset:0;background:
-  radial-gradient(ellipse at 15% 10%, rgba(255,255,255,.9), transparent 45%),
-  radial-gradient(ellipse at 85% 90%, rgba(212,190,140,.35), transparent 50%),
-  linear-gradient(145deg,#fffdf5,#f3ead6,#efe4cd);
+:root{
+  --paper:#fbf8f1;
+  --gold:#b89552;
+  --navy:#234b78;
+  --ink:#51483f;
+  --floral:url("data:image/webp;base64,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");
 }
-.cover-bg:before{content:"";position:absolute;inset:0;background-image:var(--floral);background-size:cover;background-position:center;opacity:.38;mix-blend-mode:multiply}
-.cover-inner{position:relative;z-index:2;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:#f7f1e7;
+  color:var(--ink);
+  font-family:Montserrat,Arial,sans-serif;
+}
+body.locked{overflow:hidden}
 
-/* SOBRE CUADRADO COMO EL VIDEO */
-.envelope{position:relative;width:min(92vw,430px);aspect-ratio:1/1;margin:0 auto;perspective:1200px;filter:drop-shadow(0 22px 30px #40291e40)}
-.env-base{position:absolute;inset:0;background:linear-gradient(145deg,#fffdf6,#f6ecd8);border:1px solid #d8c49a;overflow:hidden}
-.env-base:before{content:"";position:absolute;inset:0;background-image:var(--floral);background-size:115% 115%;background-position:center;opacity:.55;mix-blend-mode:multiply}
-/* Flores en relieve en las esquinas, como el video */
-.env-corner{position:absolute;width:48%;height:48%;opacity:.9;pointer-events:none;z-index:1}
-.env-corner svg{width:100%;height:100%;fill:none;stroke:#cdb98f;stroke-width:1.1;stroke-linecap:round}
-.env-corner.tl{top:0;left:0}.env-corner.tr{top:0;right:0;transform:scaleX(-1)}.env-corner.bl{bottom:0;left:0;transform:scaleY(-1)}.env-corner.br{bottom:0;right:0;transform:scale(-1,-1)}
+/* MARCO FLORAL FIJO: permanece en el mismo lugar durante todo el scroll */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-image:var(--floral);
+  background-size:100% 100%;
+  background-position:center center;
+  background-repeat:no-repeat;
+}
 
-/* 4 SOLAPAS QUE SE ABREN */
-.flap{position:absolute;inset:0;z-index:4;transition:transform 1.1s cubic-bezier(.2,.8,.2,1),opacity .8s ease;background:linear-gradient(145deg,#fffaf0,#eee0c2);border:1px solid #d8c49a;box-shadow:inset 0 0 30px #fff}
-.flap:before{content:"";position:absolute;inset:0;background-image:var(--floral);background-size:150% 150%;opacity:.45;mix-blend-mode:multiply}
-.flap-top{clip-path:polygon(0 0,100% 0,50% 50%);transform-origin:top}
-.flap-bottom{clip-path:polygon(0 100%,100% 100%,50% 50%);transform-origin:bottom}
-.flap-left{clip-path:polygon(0 0,0 100%,50% 50%);transform-origin:left}
-.flap-right{clip-path:polygon(100% 0,100% 100%,50% 50%);transform-origin:right}
-.envelope.open .flap-top{transform:rotateX(115deg);opacity:.9}
-.envelope.open .flap-bottom{transform:rotateX(-115deg);opacity:.9}
-.envelope.open .flap-left{transform:rotateY(-115deg);opacity:.9}
-.envelope.open .flap-right{transform:rotateY(115deg);opacity:.9}
+/* El contenido y las secciones pasan por encima del fondo floral */
+main{
+  position:relative;
+  z-index:1;
+}
+.page{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  min-height:88vh;
+  padding:66px 22px 76px;
+  background:transparent;
+}
+.page:after{
+  content:"";
+  position:absolute;
+  inset:13px;
+  border:1px solid #c5a15b;
+  box-shadow:inset 0 0 0 3px #fffdf8,inset 0 0 0 4px #dfc58e;
+  pointer-events:none;
+  z-index:0;
+}
+.content{
+  position:relative;
+  z-index:2;
+  max-width:760px;
+  margin:auto;
+  text-align:center;
+}
+h1,h2,h3{
+  font-family:"Cormorant Garamond",Georgia,serif;
+  color:var(--navy);
+  font-weight:500;
+}
+h1{font-size:clamp(3.5rem,12vw,6.3rem);line-height:.95;margin:22px 0}
+h2{font-size:clamp(2.4rem,8vw,4rem);margin:8px 0 20px}
+h3{font-size:1.8rem;margin:8px 0}
+.script{font-family:"Great Vibes",cursive;color:var(--gold);font-size:clamp(2.5rem,8vw,4rem)}
+.motto{font-size:clamp(1.8rem,5vw,2.5rem)!important;margin-top:12px!important}
+.gold{color:var(--gold)}
+.eyebrow{font-size:.72rem;line-height:1.8;letter-spacing:.19em;text-transform:uppercase;color:var(--navy)}
+.invitation-heading{
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-style:italic;
+  font-size:clamp(2.65rem,8.8vw,4.7rem);
+  line-height:.98;
+  letter-spacing:.012em;
+  color:#234b78;
+  font-weight:500;
+  margin:0 auto 22px;
+  max-width:680px;
+  text-shadow:0 1px 0 #fff,0 2px 10px #234b7812;
+}
+.couple-names{
+  font-family:"Great Vibes",cursive!important;
+  color:#b89552!important;
+  font-size:clamp(4.4rem,15vw,7rem)!important;
+  line-height:.9!important;
+  font-weight:400!important;
+  text-shadow:0 2px 0 #fff,0 4px 15px #a8874a35;
+  margin:22px 0!important;
+}
+.intro{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.4rem;line-height:1.5;color:var(--navy)}
+.date{font-size:.88rem;letter-spacing:.19em;text-transform:uppercase;color:var(--navy);margin:22px 0}
+.divider{width:95px;height:1px;background:var(--gold);margin:25px auto}
+.photo{
+  display:block;
+  width:min(100%,170px);
+  max-height:190px;
+  object-fit:cover;
+  margin:24px auto;
+  border:7px solid #fffaf5;
+  outline:1px solid var(--gold);
+  box-shadow:0 12px 32px #503b3022;
+}
+.event-grid{display:grid;grid-template-columns:1fr;gap:18px;max-width:650px;margin:28px auto}
+.event{
+  background:#fffaf5ed;
+  border:1px solid #c8aa76;
+  padding:24px 18px;
+  box-shadow:0 8px 24px #503b3012;
+  position:relative;
+  z-index:2;
+}
+.event .time{font-family:"Cormorant Garamond",serif;color:var(--gold);font-size:2rem}
+.event-icon{width:34px;height:34px;display:block;margin:0 auto 8px;color:#b89552}
+.event-icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.event h3{margin:5px 0 8px}
+.event p{font-size:.88rem;line-height:1.7;color:#4c5e76}
+.event a{
+  display:inline-block;
+  color:var(--navy);
+  font-size:.72rem;
+  letter-spacing:.1em;
+  text-decoration:none;
+  border:1px solid var(--gold);
+  border-radius:24px;
+  background:#fffdf8;
+  padding:10px 15px;
+}
+.quote{font-family:"Cormorant Garamond",serif;font-size:1.45rem;line-height:1.55;max-width:590px;margin:24px auto;color:var(--navy)}
+.dress-card,.gift-card{
+  max-width:570px;
+  margin:22px auto;
+  padding:24px 18px;
+  background:#fffaf5ed;
+  border:1px solid #c8aa76;
+  position:relative;
+  z-index:2;
+  box-shadow:0 8px 24px #503b3010;
+}
+.dress-card p,.gift-card p{line-height:1.7;color:var(--navy)}
+.gift-image{width:min(68%,205px);max-height:220px;object-fit:contain;background:#fffaf5;padding:8px;border:1px solid #c8aa76;margin:18px auto}
+.whatsapp{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  margin-top:14px;
+  padding:14px 22px;
+  border-radius:40px;
+  background:#1d6d54;
+  color:white;
+  text-decoration:none;
+  font-size:.78rem;
+  letter-spacing:.08em;
+  box-shadow:0 6px 18px #173e3025;
+}
+.whatsapp svg{width:22px;height:22px;fill:currentColor}
+.footer{font-family:"Great Vibes",cursive;color:var(--gold);font-size:2.8rem;margin-top:28px}
+.final-welcome{font-family:"Great Vibes",cursive;color:var(--navy);font-size:clamp(3rem,10vw,4.4rem);margin:28px 0 8px;text-shadow:0 1px #fff}
+.music-control{
+  position:fixed;
+  right:14px;
+  bottom:14px;
+  z-index:25;
+  border:1px solid var(--gold);
+  background:#b89552;
+  color:white;
+  border-radius:30px;
+  padding:11px 15px;
+  font-size:.7rem;
+}
+.cover{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  display:grid;
+  place-items:center;
+  padding:22px;
+  background:linear-gradient(#fffdf5dd,#f7f0e3dd),var(--floral);
+  background-size:auto,100% 100%;
+  transition:opacity .75s ease,visibility .75s ease;
+  overflow:hidden;
+}
+.cover.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.cover:before{
+  content:"";
+  position:absolute;
+  inset:14px;
+  border:1px solid #e7cf9d;
+  box-shadow:inset 0 0 0 3px #fffdf8,inset 0 0 0 4px #d7bd86;
+  pointer-events:none;
+}
+.cover-inner{position:relative;z-index:2;width:min(100%,450px);text-align:center;color:#234b78}
+.cover-names{font-family:"Great Vibes",cursive;font-size:clamp(4rem,14vw,6rem);color:#b89552;margin:0 0 24px;text-shadow:0 2px 0 #fff,0 4px 14px #9b7b4033}
+.envelope{position:relative;width:min(86vw,365px);height:240px;margin:0 auto 26px;perspective:1000px;filter:drop-shadow(0 18px 24px #40291e45)}
+.env-back{
+  position:absolute;inset:0;
+  background:linear-gradient(145deg,#fffefa,#f8f0df);
+  border:3px solid #bd984d;border-radius:5px;
+  box-shadow:inset 0 0 0 4px #fffdf7,inset 0 0 0 5px #dfc58e,inset 0 0 0 9px #fffaf0,inset 0 0 0 10px #c6a35e;
+}
+.env-back:before{content:"";position:absolute;inset:9px;border:1px solid #c5a15b;box-shadow:inset 0 0 0 3px #fffdf7,inset 0 0 0 4px #dfc58e}
+.env-letter{
+  position:absolute;left:8%;right:8%;bottom:8px;height:83%;
+  background:linear-gradient(#fffdf7,#f7f0e3);
+  border:1px solid #d6bf97;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  color:var(--navy);z-index:2;transition:transform .85s ease;
+  box-shadow:inset 0 0 0 5px #fffaf0,inset 0 0 0 6px #dfc58e;
+}
+.env-letter:before{
+  content:"";position:absolute;inset:0;background-image:var(--floral);
+  background-size:100% 100%;opacity:.8;
+  -webkit-mask-image:radial-gradient(ellipse at center,transparent 0 43%,#000 75%);
+  mask-image:radial-gradient(ellipse at center,transparent 0 43%,#000 75%);
+  pointer-events:none;
+}
+.env-letter strong,.env-letter span{position:relative;z-index:1}
+.env-letter strong{font-family:"Great Vibes",cursive;font-size:2.3rem;color:var(--gold);font-weight:400}
+.env-left,.env-right,.env-bottom,.env-flap{position:absolute;inset:0}
+.env-left{z-index:4;background:linear-gradient(135deg,#fffaf2,#ead9bb);clip-path:polygon(0 0,52% 50%,0 100%);border-left:2px solid #c5a15b;filter:drop-shadow(1px 0 1px #b89552)}
+.env-right{z-index:4;background:linear-gradient(225deg,#fffaf2,#ead9bb);clip-path:polygon(100% 0,48% 50%,100% 100%);border-right:2px solid #c5a15b;filter:drop-shadow(-1px 0 1px #b89552)}
+.env-bottom{z-index:5;background:linear-gradient(0deg,#ead8b8,#fff8ee);clip-path:polygon(0 100%,50% 48%,100% 100%);border-bottom:2px solid #bd984d;filter:drop-shadow(0 -1px 1px #b89552)}
+.env-flap{z-index:6;background:linear-gradient(145deg,#fffdf7,#e7d2aa);clip-path:polygon(0 0,100% 0,50% 59%);transform-origin:top;transition:transform .8s ease;filter:drop-shadow(0 2px 0 #b89552) drop-shadow(0 0 3px #d8bd83);border-top:1px solid #f7e7c5}
+.envelope:after{
+  content:"";position:absolute;z-index:7;inset:2px;pointer-events:none;
+  background:linear-gradient(135deg,transparent 49.5%,#bd984d 49.8%,#f8e7bd 50%,transparent 50.5%),linear-gradient(225deg,transparent 49.5%,#bd984d 49.8%,#f8e7bd 50%,transparent 50.5%);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 52%,0 100%);opacity:.95;
+}
+.envelope.open:after{opacity:0;transition:opacity .35s ease}
+.seal{
+  position:absolute;z-index:8;left:50%;top:51%;transform:translate(-50%,-50%);
+  width:67px;height:67px;border-radius:50%;border:3px double #f8e7b8;
+  background:radial-gradient(circle at 35% 28%,#f6e2ad,#a77d39 78%);
+  color:#fff9e9;font-family:"Cormorant Garamond",serif;font-size:1.12rem;
+  box-shadow:0 3px 13px #4b301e80,0 0 0 4px #b8955266,0 0 0 7px #fff9e8,0 0 0 9px #d8bd83;
+  cursor:pointer;
+}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
+.envelope.open .env-letter{transform:translateY(-100px)}
+.tap-note{font-size:.76rem;letter-spacing:.12em;color:#234b78}
+.sparkle-layer{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+.sparkle{
+  position:absolute;width:5px;height:5px;border-radius:50%;
+  background:#fffdf4;box-shadow:0 0 7px 3px #fff0c9,0 0 17px 6px #f4dba0;
+  animation:twinkle 1.9s cubic-bezier(.12,.72,.2,1) forwards;
+}
+.sparkle:before,.sparkle:after{content:"";position:absolute;left:50%;top:50%;background:linear-gradient(transparent,#fffdf2,transparent);transform:translate(-50%,-50%);border-radius:100%}
+.sparkle:before{width:2px;height:20px}
+.sparkle:after{width:20px;height:2px;background:linear-gradient(90deg,transparent,#fffdf2,transparent)}
+@keyframes twinkle{
+  0%{opacity:0;transform:translate(0,0) scale(.08) rotate(0)}
+  18%{opacity:1;transform:translate(calc(var(--dx)*.28),calc(var(--dy)*.28)) scale(1.5) rotate(45deg)}
+  65%{opacity:.95;transform:translate(calc(var(--dx)*.78),calc(var(--dy)*.78)) scale(.85) rotate(90deg)}
+  100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.05) rotate(140deg)}
+}
+.rings{width:min(34vw,145px);max-height:145px;margin:14px auto 8px;padding:4px;border-width:3px}
+.calendar-card{
+  width:min(100%,290px);margin:24px auto 12px;padding:17px 20px 8px;
+  background:#fffdf8ed;border:1px solid #d6c49e;
+  box-shadow:0 10px 28px #75604412;border-radius:5px;
+}
+.calendar-month{font-family:"Cormorant Garamond",serif;color:var(--gold);font-size:1.45rem;letter-spacing:.18em;margin:0 0 12px}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;color:#a17c3f;font-family:"Cormorant Garamond",serif;font-size:1rem}
+.calendar-grid span{display:grid;place-items:center;min-height:27px}
+.calendar-grid .weekday{font-family:Montserrat,sans-serif;font-size:.58rem;letter-spacing:.04em;color:#9b825b}
+.calendar-grid .marked{background:linear-gradient(145deg,#d8bd7c,#a77d39);color:#fff;border-radius:50%;font-weight:700;box-shadow:0 2px 8px #b8955244}
+.calendar-card .date{margin:10px 0 4px}
+.dress-photo{display:block;width:min(100%,330px);max-height:390px;object-fit:contain;margin:18px auto 24px;border:5px solid #fffdf8;outline:1px solid #c7ae7b;box-shadow:0 10px 24px #51402b20}
+.reserved-title{font-family:"Cormorant Garamond",serif;font-size:1.45rem!important;color:#234b78!important;margin:20px 0 12px}
+.color-reservations{display:flex;justify-content:center;gap:28px;margin:14px auto 5px}
+.color-choice{display:flex;flex-direction:column;align-items:center;gap:8px;color:#234b78;font-family:"Cormorant Garamond",serif;font-size:1.2rem}
+.color-circle{display:block;width:58px;height:58px;border-radius:50%;border:2px solid #c5a15b;box-shadow:0 3px 10px #4a38231c}
+.blue-circle{background:radial-gradient(circle at 35% 30%,#5279a6,#183b68 75%)}
+.white-circle{background:radial-gradient(circle at 35% 30%,#fff,#e9e7e1 80%)}
+@media(min-width:650px){
+  .event-grid{grid-template-columns:repeat(3,1fr)}
+  .page{padding-top:82px}
+  .event{padding:26px 16px}
+}
+@media(max-width:380px){
+  .envelope{height:215px}
+  .page{padding-left:17px;padding-right:17px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
 
-/* INTERIOR + MARIPOSA */
-.env-inside{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#fffdf5 0%,#f8f0dd 65%,#efdfbd 100%);opacity:0;transform:scale(.92);transition:opacity .8s ease .55s,transform .8s ease .55s;text-align:center;padding:20px}
-.envelope.open .env-inside{opacity:1;transform:scale(1)}
-.butterfly{width:170px;height:auto;filter:drop-shadow(0 8px 12px #5a4a2a33);animation:fly 3s ease-in-out infinite}
-.butterfly svg{width:100%;height:auto;overflow:visible}
-@keyframes fly{0%,100%{transform:translateY(0) rotate(-2deg) scale(1)}50%{transform:translateY(-10px) rotate(2deg) scale(1.03)}}
-.inside-text{margin-top:10px}
-.inside-text small{display:block;font-family:Montserrat,sans-serif;font-size:.68rem;letter-spacing:.32em;color:#8a6d3a;text-transform:uppercase}
-.inside-text .invitado{font-family:"Pinyon Script",cursive;font-size:3.4rem;line-height:1;color:#7a8fb3;text-shadow:0 2px 0 #fff;margin-top:2px}
-.inside-names{font-family:"Great Vibes",cursive;font-size:1.6rem;color:#b89552;margin-top:6px}
+<body class="locked">
 
-/* SELLO DE LACRE CON MARIPOSA */
-.seal{position:absolute;z-index:10;left:50%;top:50%;transform:translate(-50%,-50%);width:96px;height:96px;border:none;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff3cf,#e9d194 42%,#b89552 78%,#8a6d3a);color:#6b4d1a;cursor:pointer;box-shadow:0 6px 18px #4b301e55,0 0 0 3px #fffdf5,0 0 0 5px #d8bd83,inset 0 2px 6px #fff, inset 0 -4px 8px #7a5a22;transition:transform .35s ease,opacity .4s ease;display:grid;place-items:center}
-.seal:active{transform:translate(-50%,-50%) scale(.94)}
-.seal svg{width:58px;height:58px;fill:none;stroke:#7a5a22;stroke-width:1.3}
-.seal .seal-ring{position:absolute;inset:8px;border:1px dashed #8a6d3a66;border-radius:50%}
-.envelope.open .seal{opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(1.6)}
-.tap-note{margin-top:26px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#234b78;animation:pulse 1.8s infinite}
-@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
-.cover.opened .tap-note{opacity:0}
+<audio id="music" preload="auto" loop playsinline webkit-playsinline>
+  <source src="e688f535182eb67a0e4d05e996aa094f.mp3" type="audio/mpeg">
+</audio>
 
-.sparkle-layer{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}.sparkle{position:absolute;width:5px;height:5px;border-radius:50%;background:#fffdf4;box-shadow:0 0 7px 3px #fff0c9,0 0 17px 6px #f4dba0;animation:twinkle 1.9s cubic-bezier(.12,.72,.2,1) forwards}.sparkle:before,.sparkle:after{content:"";position:absolute;left:50%;top:50%;background:linear-gradient(transparent,#fffdf2,transparent);transform:translate(-50%,-50%);border-radius:100%}.sparkle:before{width:2px;height:20px}.sparkle:after{width:20px;height:2px;background:linear-gradient(90deg,transparent,#fffdf2,transparent)}@keyframes twinkle{0%{opacity:0;transform:translate(0,0) scale(.08) rotate(0)}18%{opacity:1;transform:translate(calc(var(--dx)*.28),calc(var(--dy)*.28)) scale(1.5) rotate(45deg)}65%{opacity:.95;transform:translate(calc(var(--dx)*.78),calc(var(--dy)*.78)) scale(.85) rotate(90deg)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.05) rotate(140deg)}}
-.rings{width:min(34vw,145px);max-height:145px;margin:14px auto 8px;padding:4px;border-width:3px}.calendar-card{width:min(100%,290px);margin:24px auto 12px;padding:17px 20px 8px;background:#fffdf8ed;border:1px solid #d6c49e;box-shadow:0 10px 28px #75604412;border-radius:5px}.calendar-month{font-family:"Cormorant Garamond",serif;color:var(--gold);font-size:1.45rem;letter-spacing:.18em;margin:0 0 12px}.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;color:#a17c3f;font-family:"Cormorant Garamond",serif;font-size:1rem}.calendar-grid span{display:grid;place-items:center;min-height:27px}.calendar-grid .weekday{font-family:Montserrat,sans-serif;font-size:.58rem;letter-spacing:.04em;color:#9b825b}.calendar-grid .marked{background:linear-gradient(145deg,#d8bd7c,#a77d39);color:#fff;border-radius:50%;font-weight:700;box-shadow:0 2px 8px #b8955244}.calendar-card .date{margin:10px 0 4px}.dress-photo{display:block;width:min(100%,330px);max-height:390px;object-fit:contain;margin:18px auto 24px;border:5px solid #fffdf8;outline:1px solid #c7ae7b;box-shadow:0 10px 24px #51402b20}.reserved-title{font-family:"Cormorant Garamond",serif;font-size:1.45rem!important;color:#234b78!important;margin:20px 0 12px}.color-reservations{display:flex;justify-content:center;gap:28px;margin:14px auto 5px}.color-choice{display:flex;flex-direction:column;align-items:center;gap:8px;color:#234b78;font-family:"Cormorant Garamond",serif;font-size:1.2rem}.color-circle{display:block;width:58px;height:58px;border-radius:50%;border:2px solid #c5a15b;box-shadow:0 3px 10px #4a38231c}.blue-circle{background:radial-gradient(circle at 35% 30%,#5279a6,#183b68 75%)}.white-circle{background:radial-gradient(circle at 35% 30%,#fff,#e9e7e1 80%)}
-@media(min-width:650px){.event-grid{grid-template-columns:repeat(3,1fr)}.page{padding-top:82px}.event{padding:26px 16px}}@media(max-width:380px){.butterfly{width:140px}.inside-text .invitado{font-size:2.9rem}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
-</style></head><body class="locked">
-<audio id="music" preload="auto" loop playsinline webkit-playsinline><source src="e688f535182eb67a0e4d05e996aa094f.mp3" type="audio/mpeg"></audio>
-
-<!-- PORTADA NUEVA -->
-<div class="cover" id="cover"><div class="cover-bg"></div><div class="cover-inner">
-  <div class="envelope" id="envelope">
-    <div class="env-base"></div>
-    <div class="env-inside">
-      <div class="butterfly" aria-hidden="true">
-        <svg viewBox="0 0 200 150"><path d="M98 75 C70 10 10 15 12 58 C13 88 60 78 96 72" fill="#dfe9f7" stroke="#8a6d3a" stroke-width="2"/><path d="M98 75 C70 95 20 130 22 95 C24 60 60 70 96 72" fill="#f3f6ff" stroke="#8a6d3a" stroke-width="2"/><path d="M102 75 C130 10 190 15 188 58 C187 88 140 78 104 72" fill="#cbd9f2" stroke="#8a6d3a" stroke-width="2"/><path d="M102 75 C130 95 180 130 178 95 C176 60 140 70 104 72" fill="#e8eefb" stroke="#8a6d3a" stroke-width="2"/><ellipse cx="100" cy="75" rx="4" ry="28" fill="#4a3a20"/><circle cx="100" cy="42" r="6" fill="#4a3a20"/><path d="M96 38 Q88 22 76 18 M104 38 Q112 22 124 18" fill="none" stroke="#4a3a20" stroke-width="1.5"/></svg>
-      </div>
-      <div class="inside-text"><small>Estás cordialmente</small><div class="invitado">Invitado</div><div class="inside-names">Luiggi &amp; Melany · 15 · 01 · 2027</div></div>
+<div class="cover" id="cover">
+  <div class="cover-inner">
+    <h1 class="cover-names">Luiggi &amp; Melany</h1>
+    <div class="envelope" id="envelope">
+      <div class="env-back"></div>
+      <div class="env-letter"><strong>Con amor</strong><span>15 · 01 · 2027</span></div>
+      <div class="env-left"></div>
+      <div class="env-right"></div>
+      <div class="env-bottom"></div>
+      <div class="env-flap"></div>
+      <button class="seal" id="openSeal" type="button" aria-label="Tocar el dije dorado para abrir">L &amp; M</button>
     </div>
-    <!-- Flores esquinas -->
-    <div class="env-corner tl"><svg viewBox="0 0 100 100"><circle cx="32" cy="32" r="14"/><circle cx="22" cy="18" r="8"/><circle cx="42" cy="18" r="8"/><path d="M32 46 Q30 70 18 82 M32 46 Q45 68 62 78 M10 60 Q25 55 32 46"/></svg></div>
-    <div class="env-corner tr"><svg viewBox="0 0 100 100"><circle cx="32" cy="32" r="14"/><circle cx="22" cy="18" r="8"/><circle cx="42" cy="18" r="8"/><path d="M32 46 Q30 70 18 82 M32 46 Q45 68 62 78 M10 60 Q25 55 32 46"/></svg></div>
-    <div class="env-corner bl"><svg viewBox="0 0 100 100"><circle cx="32" cy="32" r="14"/><circle cx="22" cy="18" r="8"/><circle cx="42" cy="18" r="8"/><path d="M32 46 Q30 70 18 82 M32 46 Q45 68 62 78 M10 60 Q25 55 32 46"/></svg></div>
-    <div class="env-corner br"><svg viewBox="0 0 100 100"><circle cx="32" cy="32" r="14"/><circle cx="22" cy="18" r="8"/><circle cx="42" cy="18" r="8"/><path d="M32 46 Q30 70 18 82 M32 46 Q45 68 62 78 M10 60 Q25 55 32 46"/></svg></div>
-    <!-- Solapas -->
-    <div class="flap flap-top"></div><div class="flap flap-bottom"></div><div class="flap flap-left"></div><div class="flap flap-right"></div>
-    <!-- Sello mariposa -->
-    <button class="seal" id="openSeal" type="button" aria-label="Tocar el sello para abrir"><span class="seal-ring"></span><svg viewBox="0 0 100 80"><path d="M50 42 C35 12 8 14 10 34 C11 50 35 45 48 41" fill="none"/><path d="M50 42 C35 55 12 68 14 52 C16 36 35 38 48 41" fill="none"/><path d="M50 42 C65 12 92 14 90 34 C89 50 65 45 52 41" fill="none"/><path d="M50 42 C65 55 88 68 86 52 C84 36 65 38 52 41" fill="none"/><ellipse cx="50" cy="42" rx="3" ry="16"/></svg></button>
+    <div class="tap-note">Toque el dije dorado para abrir</div>
   </div>
-  <div class="tap-note">Tocá el sello para abrir</div>
-</div></div><div class="sparkle-layer" id="sparkles" aria-hidden="true"></div>
+</div>
+
+<div class="sparkle-layer" id="sparkles" aria-hidden="true"></div>
 
 <main>
-<section class="page" id="presentacion"><div class="content"><h1 class="invitation-heading">Estás cordialmente invitado<br>a nuestra boda</h1><img class="photo rings" src="043a495fe53f09357206d509fc00eeeb.jpg" alt="Alianzas de boda"><h1 class="couple-names">Luiggi <span>&amp;</span><br>Melany</h1><div class="script motto">Un amor, una promesa, una vida juntos</div></div></section>
-<section class="page" id="fecha"><div class="content"><h2>¡Nos casamos!</h2><div class="calendar-card"><div class="calendar-month">ENERO · 2027</div><div class="calendar-grid" aria-label="Calendario de enero de 2027"><span class="weekday">LUN</span><span class="weekday">MAR</span><span class="weekday">MIÉ</span><span class="weekday">JUE</span><span class="weekday">VIE</span><span class="weekday">SÁB</span><span class="weekday">DOM</span><span></span><span></span><span></span><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span class="marked">15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span></div><p class="date" style="font-size:1.15rem">15 de enero de 2027</p></div><div class="divider"></div><div class="script">¡Agendá la fecha!</div></div></section>
-<section class="page" id="amor"><div class="content"><h2>Un amor bendecido</h2><p class="intro">Dios, en su infinito amor, cruzó nuestros caminos y unió nuestros corazones. Hoy elegimos caminar juntos, poniendo nuestra historia y nuestro futuro en Sus manos.</p><img class="photo" src="68c2c9e43f0b0a51ef515b36be0fb38a.jpg" alt="Imagen del ramo de flores"><p class="quote">“Y si alguno prevaleciere contra uno, dos le resistirán; y cordón de tres dobleces no se rompe pronto.”<br><span class="gold">Eclesiastés 4:12</span></p></div></section>
-<section class="page" id="lugares"><div class="content"><p class="eyebrow">Queremos compartir este día con vos</p><h2>Agenda del día</h2><div class="event-grid"><article class="event"><span class="event-icon" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M5 31V12h26v19M3 31h30M9 12V7h18v5M13 7V4h10v3M11 18h4m6 0h4M11 23h4m6 0h4M16 31v-5h4v5"/></svg></span><div class="time">11:00 hs</div><h3>Civil</h3><p>Registro Civil de Wilde<br>Av. Mitre 6470</p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Registro+Civil+de+Wilde%2C+Av.+Mitre+6470%2C+Wilde%2C+Buenos+Aires" target="_blank" rel="noopener">Cómo llegar</a></article><article class="event"><span class="event-icon" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M4 31h28M7 31V15l11-9 11 9v16M14 31V21h8v10M16 15h4M18 6V2M18 2l-2 2m2-2 2 2"/></svg></span><div class="time">18:30 hs</div><h3>Ceremonia evangélica</h3><p>Iglesia Beth Shaddai<br>Mansilla 5079</p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Iglesia+Beth+Shaddai%2C+Mansilla+5079%2C+Buenos+Aires" target="_blank" rel="noopener">Cómo llegar</a></article><article class="event"><span class="event-icon" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M4 18c2-7 8-11 14-11s12 4 14 11c-2 7-8 11-14 11S6 25 4 18Z"/><path d="M8 18c3 3 7 4 10 4s7-1 10-4M12 14h.1M18 12h.1M24 14h.1"/></svg></span><div class="time">20:00 hs</div><h3>Recepción</h3><p>Salón Aruba<br>Camino General Belgrano 4896,<br>esquina Centenario Uruguayo</p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Salon+Aruba%2C+Camino+General+Belgrano+4896%2C+Buenos+Aires" target="_blank" rel="noopener">Cómo llegar</a></article></div></div></section>
-<section class="page" id="vestimenta"><div class="content"><h2>Código de vestimenta</h2><div class="dress-card"><div class="script">Elegante</div><p>Queremos celebrar este día tan especial con vos. Te invitamos a acompañarnos con vestimenta elegante.</p><img class="dress-photo" src="IMG_20261219_132551.jpg" alt="Inspiración de vestimenta elegante"><p class="reserved-title">Colores reservados para los novios y el cortejo</p><div class="color-reservations"><div class="color-choice"><span class="color-circle blue-circle"></span><span>Azul</span></div><div class="color-choice"><span class="color-circle white-circle"></span><span>Blanco</span></div></div></div></div></section>
-<section class="page" id="regalo"><div class="content"><h2>Un detalle para nosotros</h2><div class="gift-card"><p>Tu presencia es nuestro mejor regalo. Si además deseás tener un detalle con nosotros, podés acompañarnos con una:</p><div class="script">Lluvia de sobres</div><img class="gift-image" src="3e1578a7d983fe44a359a7260bca8499.jpg" alt="Imagen de la sección de regalos"></div></div></section>
-<section class="page" id="confirmacion"><div class="content"><h2>Confirmá tu asistencia</h2><p class="intro">Nos encantaría contar con tu presencia. ¡Por favor, confirmá si vas a acompañarnos!</p><a class="whatsapp" href="https://wa.me/5491156681618?text=Hola%2C%20quiero%20confirmar%20mi%20asistencia%20a%20la%20boda%20de%20Luiggi%20y%20Melany." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l5.9-1.5A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9.7 9.7 0 0 1-4.9-1.3l-.4-.2-3.5.9.9-3.4-.2-.4A9.7 9.7 0 1 1 12 21Zm5.3-7.3c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2-.8.9-1 1.1-.4.2-.7.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6s-.7-1.7-1-2.3c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4c.2.2 2.4 3.7 5.8 5.1.8.3 1.4.5 1.9.6.8.2 1.5.2 2 .1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4s-.2-.2-.5-.4Z"/></svg>Confirmar por WhatsApp</a><div class="footer">Que el amor sea nuestro hogar,<br>y Dios, el centro de nuestra historia.</div><p class="date">Luiggi &amp; Melany · 15.01.2027</p><div class="final-welcome">¡Te esperamos!</div></div></section>
-</main><button class="music-control" id="musicToggle" type="button">♫ Música</button>
+
+<section class="page" id="presentacion">
+  <div class="content">
+    <h1 class="invitation-heading">Estás cordialmente invitado<br>a nuestra boda</h1>
+    <img class="photo rings" src="043a495fe53f09357206d509fc00eeeb.jpg" alt="Alianzas de boda">
+    <h1 class="couple-names">Luiggi <span>&amp;</span><br>Melany</h1>
+    <div class="script motto">Un amor, una promesa, una vida juntos</div>
+  </div>
+</section>
+
+<section class="page" id="fecha">
+  <div class="content">
+    <h2>¡Nos casamos!</h2>
+    <div class="calendar-card">
+      <div class="calendar-month">ENERO · 2027</div>
+      <div class="calendar-grid" aria-label="Calendario de enero de 2027">
+        <span class="weekday">LUN</span><span class="weekday">MAR</span><span class="weekday">MIÉ</span><span class="weekday">JUE</span><span class="weekday">VIE</span><span class="weekday">SÁB</span><span class="weekday">DOM</span>
+        <span></span><span></span><span></span><span></span><span>1</span><span>2</span><span>3</span>
+        <span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+        <span>11</span><span>12</span><span>13</span><span>14</span><span class="marked">15</span><span>16</span><span>17</span>
+        <span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span>
+        <span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span>
+      </div>
+      <p class="date" style="font-size:1.15rem">15 de enero de 2027</p>
+    </div>
+    <div class="divider"></div>
+    <div class="script">¡Agendá la fecha!</div>
+  </div>
+</section>
+
+<section class="page" id="amor">
+  <div class="content">
+    <h2>Un amor bendecido</h2>
+    <p class="intro">Dios, en su infinito amor, cruzó nuestros caminos y unió nuestros corazones. Hoy elegimos caminar juntos, poniendo nuestra historia y nuestro futuro en Sus manos.</p>
+    <img class="photo" src="68c2c9e43f0b0a51ef515b36be0fb38a.jpg" alt="Imagen del ramo de flores">
+    <p class="quote">“Y si alguno prevaleciere contra uno, dos le resistirán; y cordón de tres dobleces no se rompe pronto.”<br><span class="gold">Eclesiastés 4:12</span></p>
+  </div>
+</section>
+
+<section class="page" id="lugares">
+  <div class="content">
+    <p class="eyebrow">Queremos compartir este día con vos</p>
+    <h2>Agenda del día</h2>
+    <div class="event-grid">
+
+      <article class="event">
+        <span class="event-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36"><path d="M5 31V12h26v19M3 31h30M9 12V7h18v5M13 7V4h10v3M11 18h4m6 0h4M11 23h4m6 0h4M16 31v-5h4v5"/></svg>
+        </span>
+        <div class="time">11:00 hs</div>
+        <h3>Civil</h3>
+        <p>Registro Civil de Wilde<br>Av. Mitre 6470</p>
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Registro+Civil+de+Wilde%2C+Av.+Mitre+6470%2C+Wilde%2C+Buenos+Aires" target="_blank" rel="noopener">Cómo llegar</a>
+      </article>
+
+      <article class="event">
+        <span class="event-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36"><path d="M4 31h28M7 31V15l11-9 11 9v16M14 31V21h8v10M16 15h4M18 6V2M18 2l-2 2m2-2 2 2"/></svg>
+        </span>
+        <div class="time">18:30 hs</div>
+        <h3>Ceremonia evangélica</h3>
+        <p>Iglesia Beth Shaddai<br>Mansilla 5079</p>
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Iglesia+Beth+Shaddai%2C+Mansilla+5079%2C+Buenos+Aires" target="_blank" rel="noopener">Cómo llegar</a>
+      </article>
+
+      <article class="event">
+        <span class="event-icon" aria-hidden="true">
+          <svg viewBox="0 0 36 36"><path d="M4 18c2-7 8-11 14-11s12 4 14 11c-2 7-8 11-14 11S6 25 4 18Z"/><path d="M8 18c3 3 7 4 10 4s7-1 10-4M12 14h.1M18 12h.1M24 14h.1"/></svg>
+        </span>
+        <div class="time">20:00 hs</div>
+        <h3>Recepción</h3>
+        <p>Salón Aruba<br>Camino General Belgrano 4896,<br>esquina Centenario Uruguayo</p>
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Salon+Aruba%2C+Camino+General+Belgrano+4896%2C+Buenos+Aires" target="_blank" rel="noopener">Cómo llegar</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="page" id="vestimenta">
+  <div class="content">
+    <h2>Código de vestimenta</h2>
+    <div class="dress-card">
+      <div class="script">Elegante</div>
+      <p>Queremos celebrar este día tan especial con vos. Te invitamos a acompañarnos con vestimenta elegante.</p>
+      <img class="dress-photo" src="IMG_20261219_132551.jpg" alt="Inspiración de vestimenta elegante">
+      <p class="reserved-title">Colores reservados para los novios y el cortejo</p>
+      <div class="color-reservations">
+        <div class="color-choice">
+          <span class="color-circle blue-circle"></span>
+          <span>Azul</span>
+        </div>
+        <div class="color-choice">
+          <span class="color-circle white-circle"></span>
+          <span>Blanco</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="regalo">
+  <div class="content">
+    <h2>Un detalle para nosotros</h2>
+    <div class="gift-card">
+      <p>Tu presencia es nuestro mejor regalo. Si además deseás tener un detalle con nosotros, podés acompañarnos con una:</p>
+      <div class="script">Lluvia de sobres</div>
+      <img class="gift-image" src="3e1578a7d983fe44a359a7260bca8499.jpg" alt="Imagen de la sección de regalos">
+    </div>
+  </div>
+</section>
+
+<section class="page" id="confirmacion">
+  <div class="content">
+    <h2>Confirmá tu asistencia</h2>
+    <p class="intro">Nos encantaría contar con tu presencia. ¡Por favor, confirmá si vas a acompañarnos!</p>
+    <a class="whatsapp" href="https://wa.me/5491156681618?text=Hola%2C%20quiero%20confirmar%20mi%20asistencia%20a%20la%20boda%20de%20Luiggi%20y%20Melany." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l5.9-1.5A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9.7 9.7 0 0 1-4.9-1.3l-.4-.2-3.5.9.9-3.4-.2-.4A9.7 9.7 0 1 1 12 21Zm5.3-7.3c-.3-.2-1.7-.9-2-.9s-.5-.2-.7.2-.8.9-1 1.1-.4.2-.7.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6s-.7-1.7-1-2.3c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4c.2.2 2.4 3.7 5.8 5.1.8.3 1.4.5 1.9.6.8.2 1.5.2 2 .1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4s-.2-.2-.5-.4Z"/></svg>
+      Confirmar por WhatsApp
+    </a>
+    <div class="footer">Que el amor sea nuestro hogar,<br>y Dios, el centro de nuestra historia.</div>
+    <p class="date">Luiggi &amp; Melany · 15.01.2027</p>
+    <div class="final-welcome">¡Te esperamos!</div>
+  </div>
+</section>
+
+</main>
+
+<button class="music-control" id="musicToggle" type="button">♫ Música</button>
+
 <script>
-const cover=document.getElementById('cover'),envelope=document.getElementById('envelope'),openSeal=document.getElementById('openSeal'),music=document.getElementById('music'),musicToggle=document.getElementById('musicToggle'),sparkles=document.getElementById('sparkles');
-function sparkleBurst(){const rect=openSeal.getBoundingClientRect();const cx=rect.left+rect.width/2;const cy=rect.top+rect.height/2;for(let i=0;i<92;i++){const dot=document.createElement('i');dot.className='sparkle';const angle=(Math.PI*2*i/58)+(Math.random()*.16);const radius=18+Math.random()*105;dot.style.left=cx+'px';dot.style.top=cy+'px';dot.style.setProperty('--dx',(Math.cos(angle)*radius)+'px');dot.style.setProperty('--dy',(Math.sin(angle)*radius)+'px');dot.style.width=(3+Math.random()*4)+'px';dot.style.height=dot.style.width;dot.style.animationDelay=(Math.random()*.28)+'s';dot.style.animationDuration=(1.45+Math.random()*.8)+'s';sparkles.appendChild(dot);setTimeout(()=>dot.remove(),2300)}}
-async function playMusicFromTap(){try{music.volume=.72;await music.play();musicToggle.textContent='♫ Música: activada'}catch(e){musicToggle.textContent='♫ Tocá para escuchar'}}
-openSeal.addEventListener('click',()=>{if(cover.classList.contains('hidden'))return;envelope.classList.add('open');cover.classList.add('opened');sparkleBurst();playMusicFromTap();setTimeout(()=>{cover.classList.add('hidden');document.body.classList.remove('locked');window.scrollTo(0,0)},2600)});
-musicToggle.addEventListener('click',async()=>{if(music.paused)await playMusicFromTap();else{music.pause();musicToggle.textContent='♫ Música: pausada'}});
-</script></body></html>
+const cover=document.getElementById('cover');
+const envelope=document.getElementById('envelope');
+const openSeal=document.getElementById('openSeal');
+const music=document.getElementById('music');
+const musicToggle=document.getElementById('musicToggle');
+const sparkles=document.getElementById('sparkles');
+
+function sparkleBurst(){
+  const rect=openSeal.getBoundingClientRect();
+  const cx=rect.left+rect.width/2;
+  const cy=rect.top+rect.height/2;
+
+  for(let i=0;i<92;i++){
+    const dot=document.createElement('i');
+    dot.className='sparkle';
+
+    const angle=(Math.PI*2*i/58)+(Math.random()*.16);
+    const radius=18+Math.random()*105;
+
+    dot.style.left=cx+'px';
+    dot.style.top=cy+'px';
+    dot.style.setProperty('--dx',(Math.cos(angle)*radius)+'px');
+    dot.style.setProperty('--dy',(Math.sin(angle)*radius)+'px');
+    dot.style.width=(3+Math.random()*4)+'px';
+    dot.style.height=dot.style.width;
+    dot.style.animationDelay=(Math.random()*.28)+'s';
+    dot.style.animationDuration=(1.45+Math.random()*.8)+'s';
+
+    sparkles.appendChild(dot);
+    setTimeout(()=>dot.remove(),2300);
+  }
+}
+
+async function playMusicFromTap(){
+  try{
+    music.volume=.72;
+    await music.play();
+    musicToggle.textContent='♫ Música: activada';
+  }catch(e){
+    musicToggle.textContent='♫ Tocá para escuchar';
+  }
+}
+
+openSeal.addEventListener('click',()=>{
+  if(cover.classList.contains('hidden'))return;
+
+  envelope.classList.add('open');
+  sparkleBurst();
+  playMusicFromTap();
+
+  cover.classList.add('hidden');
+  document.body.classList.remove('locked');
+});
+
+musicToggle.addEventListener('click',async()=>{
+  if(music.paused){
+    await playMusicFromTap();
+  }else{
+    music.pause();
+    musicToggle.textContent='♫ Música: pausada';
+  }
+});
+</script>
+
+</body>
+</html>
