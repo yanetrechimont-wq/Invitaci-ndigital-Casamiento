@@ -3,190 +3,624 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#eee5d8">
+<meta name="theme-color" content="#f5efe6">
 <title>Melany &amp; Luiggi | Nuestra boda</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--ivory:#faf7f0;--nude:#eee5d8;--paper:#fffdf9;--gold:#b99a69;--gold-light:#dfcba5;--blue:#718ba5;--blue-dark:#526d88;--ink:#655d54}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--ivory);color:var(--ink);font-family:Montserrat,sans-serif;overflow-x:hidden}
-#portada{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#fffaf1 0%,#f3eadf 55%,#e8ddce 100%);transition:opacity 1.3s ease,visibility 1.3s ease}
-#portada.opened{opacity:0;visibility:hidden;pointer-events:none}
-.cover-frame{position:relative;width:min(88%,420px);height:min(82vh,680px);border:1px solid rgba(185,154,105,.55);outline:1px solid rgba(185,154,105,.22);outline-offset:7px;background:rgba(255,253,249,.25);display:flex;align-items:center;justify-content:center}
-.cover-frame:before,.cover-frame:after{content:"❦";position:absolute;color:var(--blue);opacity:.42;font-size:38px}
-.cover-frame:before{top:12px;left:16px}.cover-frame:after{bottom:12px;right:16px;transform:rotate(180deg)}
-.cover-decoration{position:absolute;width:180px;height:260px;opacity:.13;pointer-events:none;background-image:url("b613e31f91f45bf1616b404bf611406d.jpg");background-size:contain;background-repeat:no-repeat;background-position:center}
-.cover-decoration.left{left:-55px;top:12%;transform:rotate(-25deg)}
-.cover-decoration.right{right:-55px;bottom:10%;transform:rotate(155deg)}
-.cover-center{text-align:center;position:relative;z-index:2}
-.cover-small{font-size:10px;color:var(--gold);letter-spacing:4px;text-transform:uppercase;margin-bottom:22px}
-.cover-title{font-family:"Cormorant Garamond",serif;color:var(--blue-dark);font-size:27px;font-weight:400;letter-spacing:2px;margin-bottom:24px}
-.butterfly-button{border:0;background:transparent;cursor:pointer;padding:18px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;animation:float 3s ease-in-out infinite}
-.butterfly-button img{width:105px;height:105px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(185,154,105,.5));animation:flap 1.2s ease-in-out infinite;transform-origin:center}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@keyframes flap{0%,100%{transform:perspective(300px) rotateY(0deg) scale(1)}50%{transform:perspective(300px) rotateY(48deg) scale(.96)}}
-.touch-text{margin-top:18px;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--blue-dark)}
-.sparkle{position:absolute;color:#c5a36b;font-size:14px;pointer-events:none;animation:shine 3s ease-in-out infinite}
-.sparkle:nth-child(1){top:12%;left:35%;animation-delay:.3s}.sparkle:nth-child(2){top:24%;right:12%;animation-delay:1s}.sparkle:nth-child(3){bottom:18%;left:13%;animation-delay:1.6s}.sparkle:nth-child(4){bottom:30%;right:18%;animation-delay:.7s}.sparkle:nth-child(5){top:50%;left:8%;animation-delay:1.3s}.sparkle:nth-child(6){top:60%;right:8%;animation-delay:2s}
-@keyframes shine{0%,100%{opacity:.15;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.5) rotate(45deg)}}
-#invitacion{opacity:0;visibility:hidden;transition:opacity 1.2s ease}
-#invitacion.visible{opacity:1;visibility:visible}
-.page{width:min(92%,760px);margin:auto;padding:65px 20px;text-align:center;position:relative}
-.side-flower{position:absolute;width:95px;height:210px;opacity:.12;background-image:url("b613e31f91f45bf1616b404bf611406d.jpg");background-size:contain;background-repeat:no-repeat;pointer-events:none}
-.side-flower.left{left:-45px;top:10%;transform:rotate(-25deg)}.side-flower.right{right:-45px;top:55%;transform:rotate(155deg)}
-.eyebrow{font-size:10px;letter-spacing:3px;color:var(--blue);text-transform:uppercase;line-height:1.8}
-.section-title{font-family:"Great Vibes",cursive;color:var(--gold);font-size:clamp(42px,10vw,58px);font-weight:400;margin:10px 0 18px}
-.gold-line{width:90px;height:1px;background:var(--gold-light);margin:27px auto;position:relative}
-.gold-line:after{content:"✧";position:absolute;left:50%;top:-10px;transform:translateX(-50%);background:var(--ivory);padding:0 10px;color:var(--gold);font-size:15px}
-.invitation-heading{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:27px;color:var(--blue-dark);letter-spacing:1px;margin-bottom:22px}
-.rings-image{width:155px;height:155px;border-radius:50%;object-fit:cover;border:4px solid var(--paper);outline:1px solid var(--gold-light);box-shadow:0 8px 25px rgba(80,65,45,.1);margin:12px auto}
-.names{font-family:"Great Vibes",cursive;color:var(--blue-dark);font-size:clamp(56px,13vw,78px);font-weight:400;line-height:1.1;margin:12px 0}
-.ampersand{color:var(--gold)}
-.date-flowers{width:155px;height:155px;object-fit:contain;margin:15px auto 0;filter:drop-shadow(0 5px 8px rgba(70,60,45,.1))}
-.date{font-family:"Cormorant Garamond",serif;color:var(--blue-dark);font-size:27px;letter-spacing:3px;font-weight:600;margin-top:8px}
-.intro-text,.love-message,.gift-text{max-width:550px;margin:20px auto;font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.75;color:#655d54}
-.faith-image{width:min(100%,350px);max-height:300px;object-fit:cover;margin:18px auto;box-shadow:0 8px 25px rgba(70,60,45,.1)}
-.verse{font-family:"Cormorant Garamond",serif;font-size:24px;font-style:italic;line-height:1.5;color:var(--blue-dark);max-width:500px;margin:20px auto 8px}
-.verse-reference{color:var(--gold);font-size:10px;letter-spacing:2px;text-transform:uppercase}
-.event{max-width:570px;margin:24px auto;padding:30px 16px;background:rgba(255,253,249,.7);border:1px solid rgba(216,189,140,.65);box-shadow:0 6px 22px rgba(70,60,45,.04)}
-.event-icon{width:70px;height:70px;border:1px solid var(--gold-light);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;color:var(--blue);font-family:"Cormorant Garamond",serif;font-size:32px}
-.event h3{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:600;color:var(--blue-dark);margin-bottom:12px}
-.event-time{font-family:"Cormorant Garamond",serif;font-size:25px;color:var(--gold);margin-bottom:10px}
-.event p{font-size:13px;line-height:1.9}
-.map-link{display:inline-block;margin-top:18px;padding:11px 23px;border:1px solid var(--gold-light);border-radius:30px;color:var(--blue-dark);text-decoration:none;font-size:9px;letter-spacing:2px;text-transform:uppercase;transition:.3s}
-.map-link:hover{background:var(--blue);color:white}
-.dress-image{width:min(100%,390px);max-height:300px;object-fit:cover;margin:15px auto}
-.dress-word{font-family:"Cormorant Garamond",serif;font-size:31px;letter-spacing:5px;color:var(--blue-dark);margin:15px 0}
-.reserved-text{max-width:460px;margin:18px auto;font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.6}
-.swatches{display:flex;justify-content:center;gap:38px;margin:25px auto}
-.swatch-item{display:flex;flex-direction:column;align-items:center;gap:9px;font-size:10px;letter-spacing:2px;color:var(--blue-dark)}
-.swatch{width:55px;height:55px;border-radius:50%;border:1px solid #d5cbbd;box-shadow:0 3px 12px rgba(70,60,45,.12)}
-.white{background:#fff}.blue{background:#42658a}
-.gift-image{width:min(100%,330px);max-height:290px;object-fit:cover;margin:15px auto;box-shadow:0 8px 22px rgba(70,60,45,.1)}
-.gift-title{font-family:"Cormorant Garamond",serif;font-size:28px;color:var(--blue-dark);letter-spacing:3px;margin:17px 0}
-.closing-text{font-family:"Great Vibes",cursive;font-size:clamp(38px,10vw,55px);line-height:1.3;color:var(--blue-dark);max-width:550px;margin:20px auto}
-.whatsapp-button{display:inline-block;margin-top:20px;padding:15px 25px;border-radius:30px;background:var(--blue);color:white;text-decoration:none;font-size:10px;letter-spacing:2px;text-transform:uppercase;box-shadow:0 5px 15px rgba(41,71,102,.18);transition:.3s}
-.whatsapp-button:hover{background:var(--blue-dark);transform:translateY(-2px)}
-.footer{color:var(--gold);font-family:"Cormorant Garamond",serif;font-size:20px;margin-top:35px}
-@media(max-width:480px){.cover-frame{height:82vh}.cover-decoration{width:125px}.page{padding:50px 17px}.side-flower{width:65px;opacity:.09}.rings-image{width:135px;height:135px}}
+:root {
+  --bg: #f6f1e9;
+  --bg-soft: #fcf9f4;
+  --cream-dark: #e8ded0;
+  --gold: #a98e62;
+  --gold-light: #d7c39c;
+  --blue-soft: #96a8ba;
+  --blue-text: #7d92a7;
+  --blue-dark: #586e85;
+  --ink: #645c53;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: radial-gradient(circle at 50% 0%, #fcfaf6 0%, var(--bg) 55%, #efe7db 100%);
+  color: var(--ink);
+  font-family: "Montserrat", sans-serif;
+  overflow-x: hidden;
+}
+
+/* ==================== PORTADA TIPO SOBRE CON SELLO DE LACRE ==================== */
+#portada {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f3ece0 0%, #ebe1d2 50%, #f5eee4 100%);
+  overflow: hidden;
+  transition: opacity 1.1s ease, visibility 1.1s ease;
+}
+#portada.opened {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Solapas del sobre */
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 1s ease;
+}
+.flap-left {
+  background: linear-gradient(to right, #eee5d8, #f7f1e7);
+  clip-path: polygon(0 0, 52% 50%, 0 100%);
+  filter: drop-shadow(3px 0 8px rgba(100, 82, 58, 0.08));
+}
+.flap-right {
+  background: linear-gradient(to left, #ece3d5, #f8f2e8);
+  clip-path: polygon(100% 0, 48% 50%, 100% 100%);
+  filter: drop-shadow(-3px 0 8px rgba(100, 82, 58, 0.08));
+}
+.flap-top {
+  background: linear-gradient(to bottom, #f9f4eb, #eee4d4);
+  clip-path: polygon(0 0, 100% 0, 50% 53%);
+  filter: drop-shadow(0 6px 12px rgba(100, 82, 58, 0.12));
+  transform-origin: top center;
+}
+.flap-bottom {
+  background: linear-gradient(to top, #f7f1e6, #eee5d7);
+  clip-path: polygon(0 100%, 50% 47%, 100% 100%);
+  filter: drop-shadow(0 -4px 10px rgba(100, 82, 58, 0.08));
+  transform-origin: bottom center;
+}
+
+#portada.opening .flap-top { transform: translateY(-30%) rotateX(60deg); opacity: 0; }
+#portada.opening .flap-bottom { transform: translateY(30%); opacity: 0; }
+#portada.opening .flap-left { transform: translateX(-30%); opacity: 0; }
+#portada.opening .flap-right { transform: translateX(30%); opacity: 0; }
+
+/* Sello de lacre central con mariposa */
+.seal-wrapper {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  transition: transform 0.6s ease, opacity 0.5s ease;
+}
+#portada.opening .seal-wrapper {
+  transform: scale(1.15);
+  opacity: 0;
+}
+
+.wax-seal {
+  width: 132px;
+  height: 132px;
+  border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%;
+  border: 0;
+  cursor: pointer;
+  background: radial-gradient(circle at 35% 30%, #fffdf8 0%, #ede3cf 58%, #d7c7aa 100%);
+  box-shadow:
+    0 12px 28px rgba(95, 78, 52, 0.22),
+    inset 0 2px 5px rgba(255, 255, 255, 0.9),
+    inset 0 -4px 8px rgba(145, 120, 82, 0.28);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  animation: pulseSeal 2.8s ease-in-out infinite;
+}
+.wax-seal::before {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(169, 142, 98, 0.45);
+  box-shadow: inset 0 1px 4px rgba(120, 98, 65, 0.16);
+}
+.wax-seal svg {
+  width: 68px;
+  height: 68px;
+  stroke: #9b8259;
+  fill: none;
+  stroke-width: 1.4;
+  filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.8));
+}
+@keyframes pulseSeal {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+.touch-hint {
+  margin-top: 22px;
+  font-family: "Cinzel", serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(252, 249, 244, 0.72);
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+
+/* ==================== CONTENIDO PRINCIPAL ==================== */
+#invitacion {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.2s ease;
+}
+#invitacion.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.page {
+  width: min(92%, 680px);
+  margin: 0 auto;
+  padding: 68px 20px;
+  text-align: center;
+  position: relative;
+}
+
+/* Textos estilo plantilla */
+.caps-label {
+  font-family: "Cinzel", serif;
+  font-size: clamp(13px, 3.2vw, 17px);
+  letter-spacing: 3.5px;
+  color: var(--gold);
+  text-transform: uppercase;
+  line-height: 1.8;
+}
+
+.script-blue {
+  font-family: "Alex Brush", cursive;
+  font-size: clamp(58px, 15vw, 88px);
+  font-weight: 400;
+  color: var(--blue-text);
+  line-height: 0.98;
+  margin: 6px 0;
+}
+
+.script-gold {
+  font-family: "Alex Brush", cursive;
+  font-size: clamp(46px, 11vw, 64px);
+  font-weight: 400;
+  color: var(--gold);
+  line-height: 1.1;
+  margin: 8px 0 18px;
+}
+
+.butterfly-hero {
+  width: min(62%, 230px);
+  height: auto;
+  margin: 0 auto 14px;
+  display: block;
+  filter: drop-shadow(0 12px 16px rgba(90, 82, 70, 0.14));
+  animation: gentleFloat 4.5s ease-in-out infinite;
+}
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.rings-circle {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 18px auto 12px;
+  display: block;
+  border: 3px solid #fffdf9;
+  box-shadow: 0 8px 20px rgba(95, 78, 52, 0.14);
+}
+
+.couple-names {
+  margin: 10px 0 22px;
+}
+.couple-names .name-line {
+  display: block;
+  font-family: "Alex Brush", cursive;
+  font-size: clamp(60px, 15vw, 88px);
+  color: var(--blue-text);
+  line-height: 0.92;
+}
+.couple-names .name-y {
+  display: block;
+  font-family: "Alex Brush", cursive;
+  font-size: clamp(42px, 10vw, 56px);
+  color: var(--gold);
+  line-height: 0.95;
+  margin: 2px 0;
+}
+
+/* Ornamento divisor */
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 26px auto;
+  max-width: 240px;
+}
+.divider::before,
+.divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(to right, transparent, var(--gold-light), transparent);
+}
+.divider span {
+  color: var(--gold);
+  font-size: 16px;
+}
+
+.date-flowers {
+  width: 145px;
+  height: 145px;
+  object-fit: contain;
+  margin: 10px auto 0;
+  filter: drop-shadow(0 6px 10px rgba(80, 68, 50, 0.1));
+}
+.date-text {
+  font-family: "Cinzel", serif;
+  font-size: clamp(20px, 5vw, 25px);
+  letter-spacing: 3px;
+  color: var(--blue-dark);
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+.body-serif {
+  max-width: 520px;
+  margin: 18px auto;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 21px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+/* ==================== MARCO EN FORMA DE ARCO ==================== */
+.arch-wrapper {
+  position: relative;
+  width: min(86%, 310px);
+  margin: 16px auto 28px;
+  padding: 12px 12px 0;
+}
+.arch-frame {
+  width: 100%;
+  aspect-ratio: 3 / 4.1;
+  border-radius: 190px 190px 10px 10px;
+  overflow: hidden;
+  border: 2px solid #fffdf9;
+  outline: 1px solid rgba(169, 142, 98, 0.45);
+  outline-offset: 6px;
+  box-shadow: 0 14px 32px rgba(70, 62, 50, 0.12);
+  background: #efe9df;
+}
+.arch-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Acentos florales suaves en el arco */
+.arch-floral {
+  position: absolute;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(150, 168, 186, 0.35) 0%, rgba(255, 253, 249, 0.2) 60%, transparent 75%);
+  pointer-events: none;
+  z-index: -1;
+}
+.arch-floral.top-right { top: -18px; right: -22px; width: 120px; height: 120px; }
+.arch-floral.bottom-left { bottom: -16px; left: -24px; width: 110px; height: 110px; }
+
+.verse {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 24px;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--blue-dark);
+  max-width: 480px;
+  margin: 22px auto 6px;
+}
+.verse-ref {
+  font-family: "Cinzel", serif;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+/* ==================== TARJETAS DE EVENTOS ==================== */
+.event-card {
+  max-width: 520px;
+  margin: 18px auto;
+  padding: 36px 22px;
+  background: rgba(255, 253, 249, 0.72);
+  border: 1px solid rgba(215, 195, 156, 0.65);
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(80, 68, 50, 0.05);
+}
+.event-icon {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  color: var(--blue-text);
+  font-size: 26px;
+}
+.event-card h3 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--blue-dark);
+  margin-bottom: 8px;
+}
+.event-time {
+  font-family: "Cinzel", serif;
+  font-size: 19px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.event-card p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--ink);
+}
+
+.btn-outline {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 11px 26px;
+  border: 1px solid var(--gold-light);
+  border-radius: 30px;
+  color: var(--blue-dark);
+  text-decoration: none;
+  font-family: "Cinzel", serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: 0.3s ease;
+}
+.btn-outline:hover {
+  background: var(--blue-text);
+  border-color: var(--blue-text);
+  color: #fff;
+}
+
+/* ==================== DRESS CODE & REGALOS ==================== */
+.rounded-photo {
+  width: min(100%, 360px);
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 3px solid #fffdf9;
+  box-shadow: 0 10px 24px rgba(70, 60, 45, 0.1);
+  margin: 14px auto;
+  display: block;
+}
+.highlight-word {
+  font-family: "Cinzel", serif;
+  font-size: 26px;
+  letter-spacing: 5px;
+  color: var(--blue-dark);
+  margin: 16px 0 8px;
+}
+.swatches {
+  display: flex;
+  justify-content: center;
+  gap: 38px;
+  margin: 24px auto 6px;
+}
+.swatch-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  font-family: "Cinzel", serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--blue-dark);
+}
+.swatch {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid #d5cbbd;
+  box-shadow: 0 4px 12px rgba(70, 60, 45, 0.12);
+}
+.swatch.white { background: #ffffff; }
+.swatch.blue { background: #42658a; }
+
+/* ==================== CIERRE ==================== */
+.whatsapp-button {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 15px 30px;
+  border-radius: 30px;
+  background: var(--blue-text);
+  color: #fff;
+  text-decoration: none;
+  font-family: "Cinzel", serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  box-shadow: 0 8px 18px rgba(88, 110, 133, 0.25);
+  transition: 0.3s ease;
+}
+.whatsapp-button:hover {
+  background: var(--blue-dark);
+  transform: translateY(-2px);
+}
+.footer {
+  font-family: "Cinzel", serif;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  margin-top: 40px;
+}
+
+@media (max-width: 480px) {
+  .page { padding: 54px 18px; }
+  .wax-seal { width: 118px; height: 118px; }
+  .wax-seal svg { width: 60px; height: 60px; }
+}
 </style>
 </head>
 <body>
 
-<section id="portada" aria-label="Portada de la invitación">
-  <span class="sparkle">✧</span><span class="sparkle">✦</span>
-  <span class="sparkle">✧</span><span class="sparkle">✦</span>
-  <span class="sparkle">✧</span><span class="sparkle">✦</span>
-  <div class="cover-frame">
-    <div class="cover-decoration left"></div>
-    <div class="cover-decoration right"></div>
-    <div class="cover-center">
-      <p class="cover-small">Una historia de amor</p>
-      <h1 class="cover-title">Una invitación especial</h1>
-      <button class="butterfly-button" id="openInvitation" aria-label="Tocar la mariposa para abrir la invitación">
-        <img src="b613e31f91f45bf1616b404bf611406d.jpg" alt="Mariposa">
-      </button>
-      <p class="touch-text">Tocá la mariposa para abrir</p>
-    </div>
+<!-- ==================== PORTADA TIPO SOBRE ==================== -->
+<section id="portada" aria-label="Sobre de invitación">
+  <div class="envelope-flap flap-left"></div>
+  <div class="envelope-flap flap-right"></div>
+  <div class="envelope-flap flap-bottom"></div>
+  <div class="envelope-flap flap-top"></div>
+
+  <div class="seal-wrapper">
+    <button class="wax-seal" id="openInvitation" aria-label="Tocar el sello de lacre para abrir la invitación">
+      <!-- Mariposa grabada estilo sello de lacre -->
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M32 22 C28 14, 14 10, 10 22 C7 31, 18 35, 32 33" />
+        <path d="M32 22 C36 14, 50 10, 54 22 C57 31, 46 35, 32 33" />
+        <path d="M32 33 C22 33, 14 40, 18 48 C22 54, 30 46, 32 37" />
+        <path d="M32 33 C42 33, 50 40, 46 48 C42 54, 34 46, 32 37" />
+        <line x1="32" y1="18" x2="32" y2="45" />
+        <path d="M32 19 C29 14, 26 12, 24 13" />
+        <path d="M32 19 C35 14, 38 12, 40 13" />
+      </svg>
+    </button>
+    <p class="touch-hint">Tocá el sello para abrir</p>
   </div>
 </section>
 
+<!-- ==================== INVITACIÓN ==================== -->
 <main id="invitacion">
+
+  <!-- Sección 1: Estás cordialmente invitado + Nombres -->
   <section class="page">
-    <div class="side-flower left"></div>
-    <p class="eyebrow">Con mucha alegría queremos invitarte</p>
-    <h2 class="invitation-heading">Estás cordialmente invitado<br>a nuestra boda</h2>
-    <img class="rings-image" src="043a495fe53f09357206d509fc00eeeb.jpg" alt="Alianzas de boda">
-    <h1 class="names">MELANY <span class="ampersand">&amp;</span> LUIGGI</h1>
-    <p class="intro-text">Hay momentos que se convierten en recuerdos para toda la vida, y queremos compartir uno de los más importantes con las personas que forman parte de nuestra historia.</p>
-    <div class="gold-line"></div>
+    <img class="butterfly-hero" src="b613e31f91f45bf1616b404bf611406d.jpg" alt="Mariposa">
+    <p class="caps-label">Estás cordialmente</p>
+    <h2 class="script-blue">Invitado</h2>
+
+    <img class="rings-circle" src="043a495fe53f09357206d509fc00eeeb.jpg" alt="Alianzas de boda">
+    <p class="caps-label">A nuestra boda</p>
+
+    <h1 class="couple-names">
+      <span class="name-line">Melany</span>
+      <span class="name-y">y</span>
+      <span class="name-line">Luiggi</span>
+    </h1>
+
+    <p class="body-serif">Hay momentos que se convierten en recuerdos para toda la vida, y queremos compartir uno de los más importantes con las personas que forman parte de nuestra historia.</p>
+
+    <div class="divider"><span>✧</span></div>
+
     <img class="date-flowers" src="NOMBRE-DE-LA-IMAGEN-DEL-RAMO.jpg" alt="Ramo de flores">
-    <p class="date">15 DE ENERO DE 2027</p>
-    <p class="intro-text">¡Nos encantaría que nos acompañes en este día tan especial!</p>
-    <div class="side-flower right"></div>
+    <p class="date-text">15 DE ENERO DE 2027</p>
+    <p class="body-serif">¡Nos encantaría que nos acompañes en este día tan especial!</p>
   </section>
 
+  <!-- Sección 2: Marco en arco + Nuestro para siempre -->
   <section class="page">
-    <p class="eyebrow">Un amor bendecido por Dios</p>
-    <h2 class="section-title">Nuestro para siempre</h2>
-    <img class="faith-image" src="68c2c9e43f0b0a51ef515b36be0fb38a.jpg" alt="Imagen de fe">
-    <p class="love-message">Nuestra historia es un regalo que Dios fue escribiendo con amor. Hoy elegimos unir nuestras vidas, nuestros sueños y nuestros caminos, sabiendo que Él será siempre el centro de nuestro hogar.</p>
-    <p class="love-message">Queremos construir una vida juntos, acompañarnos en cada paso, sostenernos en los días difíciles y agradecer por cada alegría. Que Dios guíe nuestro amor y bendiga cada día de esta nueva etapa.</p>
-    <img class="rings-image" src="043a495fe53f09357206d509fc00eeeb.jpg" alt="Alianzas de matrimonio">
+    <div class="arch-wrapper">
+      <div class="arch-floral top-right"></div>
+      <div class="arch-frame">
+        <img src="68c2c9e43f0b0a51ef515b36be0fb38a.jpg" alt="Nuestro para siempre">
+      </div>
+      <div class="arch-floral bottom-left"></div>
+    </div>
+
+    <p class="caps-label">Hay historias que Dios<br>escribe con amor,<br>y la nuestra comienza</p>
+    <h2 class="script-gold">para siempre</h2>
+
+    <p class="body-serif">Nuestra historia es un regalo que Dios fue escribiendo con amor. Hoy elegimos unir nuestras vidas, nuestros sueños y nuestros caminos, sabiendo que Él será siempre el centro de nuestro hogar.</p>
+    <p class="body-serif">Queremos construir una vida juntos, acompañarnos en cada paso, sostenernos en los días difíciles y agradecer por cada alegría. Que Dios guíe nuestro amor y bendiga cada día de esta nueva etapa.</p>
+
+    <div class="divider"><span>✧</span></div>
     <p class="verse">«La cuerda de tres hilos no se rompe fácilmente».</p>
-    <p class="verse-reference">Eclesiastés 4:9-12</p>
+    <p class="verse-ref">Eclesiastés 4:9-12</p>
   </section>
 
+  <!-- Sección 3: Unión civil -->
   <section class="page">
-    <p class="eyebrow">Comienza nuestra historia</p>
-    <h2 class="section-title">Unión civil</h2>
-    <div class="gold-line"></div>
-    <article class="event">
+    <p class="caps-label">Comienza nuestra historia</p>
+    <h2 class="script-gold">Unión civil</h2>
+    <article class="event-card">
       <div class="event-icon">♡</div>
       <h3>Registro Civil</h3>
       <p class="event-time">11:00 HS</p>
       <p>Av. Mitre 6470<br>Wilde</p>
-      <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Registro+Civil+Av+Mitre+6470+Wilde" target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="btn-outline" href="https://www.google.com/maps/search/?api=1&query=Registro+Civil+Av+Mitre+6470+Wilde" target="_blank" rel="noopener">Cómo llegar</a>
     </article>
   </section>
 
+  <!-- Sección 4: Unión evangélica -->
   <section class="page">
-    <p class="eyebrow">Ante la presencia de Dios</p>
-    <h2 class="section-title">Unión evangélica</h2>
-    <div class="gold-line"></div>
-    <article class="event">
+    <p class="caps-label">Ante la presencia de Dios</p>
+    <h2 class="script-gold">Unión evangélica</h2>
+    <article class="event-card">
       <div class="event-icon">✝</div>
       <h3>Iglesia Beth Shaddai</h3>
       <p class="event-time">18:30 HS</p>
       <p>Mansilla 5079</p>
-      <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Iglesia+Beth+Shaddai+Mansilla+5079" target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="btn-outline" href="https://www.google.com/maps/search/?api=1&query=Iglesia+Beth+Shaddai+Mansilla+5079" target="_blank" rel="noopener">Cómo llegar</a>
     </article>
   </section>
 
+  <!-- Sección 5: Recepción -->
   <section class="page">
-    <p class="eyebrow">Celebremos juntos</p>
-    <h2 class="section-title">Recepción</h2>
-    <div class="gold-line"></div>
-    <article class="event">
+    <p class="caps-label">Celebremos juntos</p>
+    <h2 class="script-gold">Recepción</h2>
+    <article class="event-card">
       <div class="event-icon">✧</div>
       <h3>Salón Aruba</h3>
       <p class="event-time">20:00 HS</p>
       <p>Camino General Belgrano 4896<br>Esquina Centenario Uruguayo</p>
-      <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Salon+Aruba+Camino+General+Belgrano+4896" target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="btn-outline" href="https://www.google.com/maps/search/?api=1&query=Salon+Aruba+Camino+General+Belgrano+4896" target="_blank" rel="noopener">Cómo llegar</a>
     </article>
   </section>
 
+  <!-- Sección 6: Dress code -->
   <section class="page">
-    <p class="eyebrow">Para compartir una noche especial</p>
-    <h2 class="section-title">Dress code</h2>
-    <img class="dress-image" src="IMG_20261219_132551.jpg" alt="Vestimenta elegante">
-    <h3 class="dress-word">ELEGANTE</h3>
-    <div class="gold-line"></div>
-    <p class="reserved-text">Les pedimos tener en cuenta que los colores blanco y azul estarán reservados para los novios.</p>
+    <p class="caps-label">Para compartir una noche especial</p>
+    <h2 class="script-gold">Dress code</h2>
+    <img class="rounded-photo" src="IMG_20261219_132551.jpg" alt="Vestimenta elegante">
+    <h3 class="highlight-word">ELEGANTE</h3>
+    <div class="divider"><span>✧</span></div>
+    <p class="body-serif">Les pedimos tener en cuenta que los colores blanco y azul estarán reservados para los novios.</p>
     <div class="swatches">
       <div class="swatch-item"><div class="swatch white"></div><span>BLANCO</span></div>
       <div class="swatch-item"><div class="swatch blue"></div><span>AZUL</span></div>
     </div>
   </section>
 
+  <!-- Sección 7: Regalos -->
   <section class="page">
-    <p class="eyebrow">Un detalle de cariño</p>
-    <h2 class="section-title">Regalos</h2>
-    <img class="gift-image" src="3e1578a7d983fe44a359a7260bca8499.jpg" alt="Lluvia de sobres">
-    <h3 class="gift-title">LLUVIA DE SOBRES</h3>
+    <p class="caps-label">Un detalle de cariño</p>
+    <h2 class="script-gold">Regalos</h2>
+    <img class="rounded-photo" src="3e1578a7d983fe44a359a7260bca8499.jpg" alt="Lluvia de sobres">
+    <h3 class="highlight-word">LLUVIA DE SOBRES</h3>
   </section>
 
+  <!-- Sección 8: Cierre y WhatsApp -->
   <section class="page">
-    <div class="gold-line"></div>
-    <p class="closing-text">Esperamos con mucha ilusión compartir nuestro día más importante con vos.</p>
-    <p class="love-message">Gracias por ser parte de nuestra historia y por acompañarnos en el comienzo de esta nueva etapa.</p>
-    <h2 class="section-title">¡Te esperamos!</h2>
+    <div class="divider"><span>✧</span></div>
+    <p class="body-serif">Esperamos con mucha ilusión compartir nuestro día más importante con vos. Gracias por ser parte de nuestra historia y por acompañarnos en el comienzo de esta nueva etapa.</p>
+    <h2 class="script-blue">¡Te esperamos!</h2>
     <a class="whatsapp-button" href="https://wa.me/5491100000000?text=Hola%2C%20confirmo%20mi%20asistencia%20a%20la%20boda%20de%20Melany%20y%20Luiggi." target="_blank" rel="noopener">Confirmar asistencia por WhatsApp</a>
-    <p class="footer">Melany &amp; Luiggi · 15.01.2027</p>
+    <p class="footer">MELANY &amp; LUIGGI · 15.01.2027</p>
   </section>
+
 </main>
 
 <script>
@@ -195,12 +629,13 @@ const cover = document.getElementById("portada");
 const invitation = document.getElementById("invitacion");
 
 openButton.addEventListener("click", () => {
-  if (cover.classList.contains("opened")) return;
-  cover.classList.add("opened");
+  if (cover.classList.contains("opening")) return;
+  cover.classList.add("opening");
   window.setTimeout(() => {
+    cover.classList.add("opened");
     invitation.classList.add("visible");
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }, 900);
+  }, 800);
 });
 </script>
 
