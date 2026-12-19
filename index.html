@@ -1,602 +1,208 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#eee5d8">
-  <title>Luigi &amp; Melanie | Nuestra boda</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --ivory: #f7f2e9;
-      --paper: #fffdf8;
-      --nude: #eee3d5;
-      --blue: #42658a;
-      --blue-deep: #294766;
-      --blue-pale: #9aafc3;
-      --gold: #b18a4c;
-      --gold-light: #d8bd8c;
-      --ink: #55504a;
-      --shadow: 0 18px 55px rgba(76, 61, 45, .16);
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background:
-        radial-gradient(ellipse at 10% 5%, rgba(255,255,255,.8), transparent 35%),
-        linear-gradient(135deg, #e9dfd2, #f7f1e8 48%, #e8ded1);
-      font-family: "Montserrat", sans-serif;
-      font-weight: 300;
-    }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    .script { font-family: "Great Vibes", cursive; }
-    .serif { font-family: "Cormorant Garamond", serif; }
-
-    /* PORTADA PLEGADA */
-    .intro {
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      padding: 28px 16px;
-      perspective: 1600px;
-      overflow: hidden;
-    }
-    .cover-wrap {
-      width: min(92vw, 560px);
-      position: relative;
-      filter: drop-shadow(0 22px 28px rgba(68, 54, 40, .18));
-    }
-    .cover-sheet {
-      position: relative;
-      min-height: min(142vw, 720px);
-      max-height: 720px;
-      aspect-ratio: 0.78;
-      background:
-        linear-gradient(115deg, rgba(255,255,255,.82), rgba(246,239,228,.94)),
-        repeating-linear-gradient(0deg, rgba(125,103,75,.025) 0 1px, transparent 1px 4px);
-      border: 1px solid rgba(177,138,76,.5);
-      border-radius: 3px;
-      overflow: hidden;
-      box-shadow: var(--shadow), inset 0 0 0 8px rgba(255,255,255,.34), inset 0 0 0 9px rgba(177,138,76,.16);
-    }
-    .cover-sheet::before, .cover-sheet::after {
-      content: "";
-      position: absolute;
-      z-index: 2;
-      pointer-events: none;
-      inset: 14px;
-      border: 1px solid rgba(177,138,76,.27);
-    }
-    .cover-sheet::after {
-      inset: 21px;
-      border-color: rgba(66,101,138,.16);
-    }
-    .floral-frame {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      pointer-events: none;
-      opacity: .72;
-      background:
-        radial-gradient(ellipse at 4% 5%, transparent 0 24px, rgba(66,101,138,.42) 25px 26px, transparent 27px),
-        radial-gradient(ellipse at 96% 5%, transparent 0 24px, rgba(66,101,138,.42) 25px 26px, transparent 27px),
-        radial-gradient(ellipse at 4% 95%, transparent 0 24px, rgba(66,101,138,.42) 25px 26px, transparent 27px),
-        radial-gradient(ellipse at 96% 95%, transparent 0 24px, rgba(66,101,138,.42) 25px 26px, transparent 27px);
-    }
-    .cover-botanical {
-      position: absolute;
-      z-index: 4;
-      width: 35%;
-      max-width: 190px;
-      opacity: .82;
-      pointer-events: none;
-    }
-    .cover-botanical.top-left { top: 0; left: 0; }
-    .cover-botanical.top-right { top: 0; right: 0; transform: scaleX(-1); }
-    .cover-botanical.bottom-left { bottom: 0; left: 0; transform: scaleY(-1); }
-    .cover-botanical.bottom-right { bottom: 0; right: 0; transform: scale(-1); }
-
-    .cover-title {
-      position: absolute;
-      z-index: 1;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 45px 28px;
-    }
-    .cover-kicker {
-      color: var(--gold);
-      letter-spacing: .28em;
-      font-size: .63rem;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-    .cover-names {
-      color: var(--blue-deep);
-      font-size: clamp(2.7rem, 10vw, 4.7rem);
-      line-height: .92;
-      margin: 0;
-      font-weight: 500;
-    }
-    .cover-amp {
-      color: var(--gold);
-      font-size: 2.1rem;
-      line-height: 1.2;
-      margin: 5px 0;
-    }
-    .cover-date {
-      color: var(--gold);
-      font-family: "Cormorant Garamond", serif;
-      letter-spacing: .22em;
-      font-size: 1rem;
-      margin-top: 22px;
-    }
-    .fold {
-      position: absolute;
-      z-index: 5;
-      top: 0;
-      bottom: 0;
-      width: 50%;
-      background:
-        linear-gradient(110deg, rgba(255,255,255,.96), rgba(239,229,215,.96)),
-        repeating-linear-gradient(0deg, rgba(125,103,75,.025) 0 1px, transparent 1px 4px);
-      border: 1px solid rgba(177,138,76,.28);
-      transition: transform 1.65s cubic-bezier(.2,.72,.18,1), opacity 1.1s ease;
-      backface-visibility: hidden;
-    }
-    .fold.left {
-      left: 0;
-      transform-origin: left center;
-      border-right: 1px solid rgba(177,138,76,.42);
-      box-shadow: inset -12px 0 20px rgba(95,75,50,.055);
-    }
-    .fold.right {
-      right: 0;
-      transform-origin: right center;
-      border-left: 1px solid rgba(177,138,76,.42);
-      box-shadow: inset 12px 0 20px rgba(95,75,50,.055);
-    }
-    .fold::after {
-      content: "";
-      position: absolute;
-      inset: 15px 8px;
-      border-top: 1px solid rgba(177,138,76,.2);
-      border-bottom: 1px solid rgba(177,138,76,.2);
-    }
-    .fold.left::before, .fold.right::before {
-      content: "";
-      position: absolute;
-      top: 0; bottom: 0; width: 1px;
-      background: rgba(255,255,255,.8);
-    }
-    .fold.left::before { right: 8px; }
-    .fold.right::before { left: 8px; }
-    .butterfly-trigger {
-      position: absolute;
-      z-index: 8;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      width: clamp(104px, 27vw, 150px);
-      aspect-ratio: 1;
-      display: grid;
-      place-items: center;
-      border: 0;
-      border-radius: 50%;
-      padding: 8px;
-      background: radial-gradient(circle, rgba(255,255,255,.96), rgba(238,229,216,.88) 68%, rgba(177,138,76,.2));
-      box-shadow: 0 7px 22px rgba(53,67,83,.22), 0 0 0 1px rgba(177,138,76,.55), 0 0 0 6px rgba(255,255,255,.5);
-      cursor: pointer;
-      animation: pendantFloat 3.6s ease-in-out infinite;
-    }
-    .butterfly-trigger img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      mix-blend-mode: multiply;
-      filter: drop-shadow(0 4px 5px rgba(37,61,86,.25));
-      animation: wingGlimmer 2.8s ease-in-out infinite;
-    }
-    .tap-hint {
-      position: absolute;
-      z-index: 9;
-      left: 0; right: 0;
-      top: calc(50% + 94px);
-      text-align: center;
-      color: var(--gold);
-      font-size: .58rem;
-      letter-spacing: .23em;
-      text-transform: uppercase;
-      pointer-events: none;
-    }
-    .intro.opened .fold.left { transform: rotateY(-112deg); opacity: .18; }
-    .intro.opened .fold.right { transform: rotateY(112deg); opacity: .18; }
-    .intro.opened .butterfly-trigger { animation: pendantLeave .75s ease forwards; pointer-events: none; }
-    .intro.opened .tap-hint { opacity: 0; transition: opacity .3s; }
-    .intro.opened .cover-sheet { transition: opacity 1.2s ease 1.15s; opacity: .08; }
-    .intro.opened { min-height: 35vh; height: 35vh; transition: min-height 1.4s ease, height 1.4s ease; }
-    .intro.opened .cover-wrap { transform: scale(.65) translateY(-12%); transition: transform 1.4s ease; }
-    .intro.opened .cover-title { opacity: 0; transition: opacity .5s; }
-    @keyframes pendantFloat { 0%,100% { margin-top: 0; } 50% { margin-top: -8px; } }
-    @keyframes wingGlimmer { 0%,100% { transform: rotate(-2deg) scale(1); } 50% { transform: rotate(2deg) scale(1.035); } }
-    @keyframes pendantLeave { to { opacity: 0; transform: translate(-50%,-50%) scale(.65); } }
-
-    /* INVITACIÓN: UNA SOLA PÁGINA VERTICAL */
-    .invitation {
-      width: min(94%, 760px);
-      margin: -5vh auto 55px;
-      position: relative;
-      opacity: 0;
-      transform: translateY(25px);
-      pointer-events: none;
-      transition: opacity 1.1s ease, transform 1.1s ease;
-    }
-    .invitation.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
-    .paper {
-      position: relative;
-      overflow: hidden;
-      padding: clamp(28px, 6vw, 58px) clamp(20px, 6vw, 58px);
-      background:
-        radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.95), transparent 60%),
-        linear-gradient(145deg, #fffdf8, #f8f2e9);
-      border: 1px solid rgba(177,138,76,.5);
-      box-shadow: var(--shadow), inset 0 0 0 8px rgba(255,255,255,.45), inset 0 0 0 9px rgba(177,138,76,.14);
-    }
-    .paper::before {
-      content: "";
-      position: absolute;
-      inset: 16px;
-      border: 1px solid rgba(66,101,138,.18);
-      pointer-events: none;
-    }
-    .paper > * { position: relative; z-index: 1; }
-    .section {
-      text-align: center;
-      padding: 35px 0;
-      border-bottom: 1px solid rgba(177,138,76,.3);
-    }
-    .section:last-child { border-bottom: 0; }
-    .eyebrow {
-      color: var(--gold);
-      letter-spacing: .26em;
-      text-transform: uppercase;
-      font-size: .62rem;
-      font-weight: 500;
-      margin: 0 0 14px;
-    }
-    h1, h2, h3, p { margin-top: 0; }
-    .main-script {
-      font-family: "Great Vibes", cursive;
-      color: var(--blue-deep);
-      font-size: clamp(3rem, 10vw, 5.3rem);
-      line-height: 1.05;
-      font-weight: 400;
-      margin: 0;
-    }
-    .gold-rule {
-      width: 78px;
-      height: 1px;
-      margin: 18px auto;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    }
-    .intro-line {
-      max-width: 490px;
-      margin: 14px auto 0;
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(1.35rem, 4vw, 1.75rem);
-      line-height: 1.35;
-      color: #6b6258;
-    }
-    .ring-photo, .faith-photo, .dress-photo, .gift-photo {
-      display: block;
-      width: min(100%, 440px);
-      max-height: 430px;
-      object-fit: contain;
-      margin: 24px auto;
-      filter: drop-shadow(0 8px 16px rgba(55,49,43,.12));
-    }
-    .ring-photo { width: min(78%, 390px); }
-    .faith-photo { width: min(100%, 420px); max-height: 360px; }
-    .dress-photo { width: min(100%, 430px); max-height: 330px; }
-    .gift-photo { width: min(100%, 390px); max-height: 310px; }
-    .butterfly-small {
-      width: 82px;
-      height: 82px;
-      object-fit: contain;
-      display: block;
-      margin: 0 auto 12px;
-      mix-blend-mode: multiply;
-      filter: drop-shadow(0 4px 7px rgba(40,65,91,.2));
-      animation: butterflyDrift 4s ease-in-out infinite;
-    }
-    @keyframes butterflyDrift {
-      0%,100% { transform: translateY(0) rotate(-3deg); }
-      50% { transform: translateY(-7px) rotate(4deg); }
-    }
-    .faith-quote {
-      max-width: 570px;
-      margin: 18px auto 0;
-      color: #5c5a58;
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(1.3rem, 4vw, 1.75rem);
-      line-height: 1.45;
-    }
-    .faith-quote strong { color: var(--blue-deep); font-weight: 600; }
-    .names {
-      color: var(--blue-deep);
-      font-family: "Great Vibes", cursive;
-      font-size: clamp(3rem, 9vw, 4.5rem);
-      line-height: 1.05;
-      margin: 5px 0;
-    }
-    .ampersand { color: var(--gold); font-family: "Cormorant Garamond", serif; font-size: 2rem; }
-    .date-large {
-      color: var(--gold);
-      font-family: "Cormorant Garamond", serif;
-      font-size: 2rem;
-      letter-spacing: .16em;
-      margin: 16px 0 0;
-    }
-    .event {
-      padding: 18px 0;
-      max-width: 520px;
-      margin: 0 auto;
-    }
-    .event + .event { border-top: 1px solid rgba(177,138,76,.2); }
-    .event h3 {
-      font-family: "Cormorant Garamond", serif;
-      font-weight: 600;
-      font-size: 1.7rem;
-      color: var(--blue-deep);
-      margin: 0 0 6px;
-    }
-    .event-time { color: var(--gold); font-size: .83rem; letter-spacing: .12em; margin-bottom: 7px; }
-    .event p { line-height: 1.7; font-size: .88rem; margin-bottom: 10px; }
-    .map-link, .rsvp-link {
-      display: inline-block;
-      color: var(--blue-deep);
-      border: 1px solid rgba(66,101,138,.45);
-      padding: 10px 18px;
-      text-decoration: none;
-      font-size: .67rem;
-      letter-spacing: .15em;
-      text-transform: uppercase;
-      transition: background .25s, color .25s;
-    }
-    .map-link:hover, .rsvp-link:hover { background: var(--blue-deep); color: white; }
-    .dress-title, .gift-title {
-      color: var(--blue-deep);
-      font-family: "Cormorant Garamond", serif;
-      font-size: 2rem;
-      letter-spacing: .06em;
-      margin: 0;
-    }
-    .dress-copy, .gift-copy {
-      max-width: 490px;
-      margin: 14px auto 0;
-      font-size: .88rem;
-      line-height: 1.8;
-    }
-    .dress-word {
-      display: inline-block;
-      margin-top: 12px;
-      color: var(--gold);
-      font-family: "Cormorant Garamond", serif;
-      font-size: 1.55rem;
-      letter-spacing: .18em;
-    }
-    .gift-words {
-      color: var(--blue-deep);
-      font-family: "Cormorant Garamond", serif;
-      font-size: 1.65rem;
-      letter-spacing: .1em;
-      margin: 20px 0 0;
-    }
-    .closing {
-      color: var(--blue-deep);
-      font-family: "Great Vibes", cursive;
-      font-size: clamp(2.8rem, 9vw, 4rem);
-      margin: 0;
-    }
-    .closing-note {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 1.3rem;
-      line-height: 1.45;
-      max-width: 480px;
-      margin: 10px auto 0;
-    }
-    .footer-butterfly { width: 58px; height: 58px; margin: 22px auto 0; }
-
-    @media (min-width: 700px) {
-      .intro { min-height: 100vh; }
-      .cover-sheet { min-height: 690px; }
-      .invitation { margin-top: -4vh; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eee5d8">
+<title>Melany &amp; Luiggi | Nuestra boda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#faf7f0;--nude:#eee5d8;--paper:#fffdf9;--gold:#b99a69;--gold-light:#dfcba5;--blue:#718ba5;--blue-dark:#526d88;--ink:#655d54}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ivory);color:var(--ink);font-family:Montserrat,sans-serif;overflow-x:hidden}
+#portada{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#fffaf1 0%,#f3eadf 55%,#e8ddce 100%);transition:opacity 1.3s ease,visibility 1.3s ease}
+#portada.opened{opacity:0;visibility:hidden;pointer-events:none}
+.cover-frame{position:relative;width:min(88%,420px);height:min(82vh,680px);border:1px solid rgba(185,154,105,.55);outline:1px solid rgba(185,154,105,.22);outline-offset:7px;background:rgba(255,253,249,.25);display:flex;align-items:center;justify-content:center}
+.cover-frame:before,.cover-frame:after{content:"❦";position:absolute;color:var(--blue);opacity:.42;font-size:38px}
+.cover-frame:before{top:12px;left:16px}.cover-frame:after{bottom:12px;right:16px;transform:rotate(180deg)}
+.cover-decoration{position:absolute;width:180px;height:260px;opacity:.13;pointer-events:none;background-image:url("b613e31f91f45bf1616b404bf611406d.jpg");background-size:contain;background-repeat:no-repeat;background-position:center}
+.cover-decoration.left{left:-55px;top:12%;transform:rotate(-25deg)}
+.cover-decoration.right{right:-55px;bottom:10%;transform:rotate(155deg)}
+.cover-center{text-align:center;position:relative;z-index:2}
+.cover-small{font-size:10px;color:var(--gold);letter-spacing:4px;text-transform:uppercase;margin-bottom:22px}
+.cover-title{font-family:"Cormorant Garamond",serif;color:var(--blue-dark);font-size:27px;font-weight:400;letter-spacing:2px;margin-bottom:24px}
+.butterfly-button{border:0;background:transparent;cursor:pointer;padding:18px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;animation:float 3s ease-in-out infinite}
+.butterfly-button img{width:105px;height:105px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(185,154,105,.5));animation:flap 1.2s ease-in-out infinite;transform-origin:center}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes flap{0%,100%{transform:perspective(300px) rotateY(0deg) scale(1)}50%{transform:perspective(300px) rotateY(48deg) scale(.96)}}
+.touch-text{margin-top:18px;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--blue-dark)}
+.sparkle{position:absolute;color:#c5a36b;font-size:14px;pointer-events:none;animation:shine 3s ease-in-out infinite}
+.sparkle:nth-child(1){top:12%;left:35%;animation-delay:.3s}.sparkle:nth-child(2){top:24%;right:12%;animation-delay:1s}.sparkle:nth-child(3){bottom:18%;left:13%;animation-delay:1.6s}.sparkle:nth-child(4){bottom:30%;right:18%;animation-delay:.7s}.sparkle:nth-child(5){top:50%;left:8%;animation-delay:1.3s}.sparkle:nth-child(6){top:60%;right:8%;animation-delay:2s}
+@keyframes shine{0%,100%{opacity:.15;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.5) rotate(45deg)}}
+#invitacion{opacity:0;visibility:hidden;transition:opacity 1.2s ease}
+#invitacion.visible{opacity:1;visibility:visible}
+.page{width:min(92%,760px);margin:auto;padding:65px 20px;text-align:center;position:relative}
+.side-flower{position:absolute;width:95px;height:210px;opacity:.12;background-image:url("b613e31f91f45bf1616b404bf611406d.jpg");background-size:contain;background-repeat:no-repeat;pointer-events:none}
+.side-flower.left{left:-45px;top:10%;transform:rotate(-25deg)}.side-flower.right{right:-45px;top:55%;transform:rotate(155deg)}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--blue);text-transform:uppercase;line-height:1.8}
+.section-title{font-family:"Great Vibes",cursive;color:var(--gold);font-size:clamp(42px,10vw,58px);font-weight:400;margin:10px 0 18px}
+.gold-line{width:90px;height:1px;background:var(--gold-light);margin:27px auto;position:relative}
+.gold-line:after{content:"✧";position:absolute;left:50%;top:-10px;transform:translateX(-50%);background:var(--ivory);padding:0 10px;color:var(--gold);font-size:15px}
+.invitation-heading{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:27px;color:var(--blue-dark);letter-spacing:1px;margin-bottom:22px}
+.rings-image{width:155px;height:155px;border-radius:50%;object-fit:cover;border:4px solid var(--paper);outline:1px solid var(--gold-light);box-shadow:0 8px 25px rgba(80,65,45,.1);margin:12px auto}
+.names{font-family:"Great Vibes",cursive;color:var(--blue-dark);font-size:clamp(56px,13vw,78px);font-weight:400;line-height:1.1;margin:12px 0}
+.ampersand{color:var(--gold)}
+.date-flowers{width:155px;height:155px;object-fit:contain;margin:15px auto 0;filter:drop-shadow(0 5px 8px rgba(70,60,45,.1))}
+.date{font-family:"Cormorant Garamond",serif;color:var(--blue-dark);font-size:27px;letter-spacing:3px;font-weight:600;margin-top:8px}
+.intro-text,.love-message,.gift-text{max-width:550px;margin:20px auto;font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.75;color:#655d54}
+.faith-image{width:min(100%,350px);max-height:300px;object-fit:cover;margin:18px auto;box-shadow:0 8px 25px rgba(70,60,45,.1)}
+.verse{font-family:"Cormorant Garamond",serif;font-size:24px;font-style:italic;line-height:1.5;color:var(--blue-dark);max-width:500px;margin:20px auto 8px}
+.verse-reference{color:var(--gold);font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.event{max-width:570px;margin:24px auto;padding:30px 16px;background:rgba(255,253,249,.7);border:1px solid rgba(216,189,140,.65);box-shadow:0 6px 22px rgba(70,60,45,.04)}
+.event-icon{width:70px;height:70px;border:1px solid var(--gold-light);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;color:var(--blue);font-family:"Cormorant Garamond",serif;font-size:32px}
+.event h3{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:600;color:var(--blue-dark);margin-bottom:12px}
+.event-time{font-family:"Cormorant Garamond",serif;font-size:25px;color:var(--gold);margin-bottom:10px}
+.event p{font-size:13px;line-height:1.9}
+.map-link{display:inline-block;margin-top:18px;padding:11px 23px;border:1px solid var(--gold-light);border-radius:30px;color:var(--blue-dark);text-decoration:none;font-size:9px;letter-spacing:2px;text-transform:uppercase;transition:.3s}
+.map-link:hover{background:var(--blue);color:white}
+.dress-image{width:min(100%,390px);max-height:300px;object-fit:cover;margin:15px auto}
+.dress-word{font-family:"Cormorant Garamond",serif;font-size:31px;letter-spacing:5px;color:var(--blue-dark);margin:15px 0}
+.reserved-text{max-width:460px;margin:18px auto;font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.6}
+.swatches{display:flex;justify-content:center;gap:38px;margin:25px auto}
+.swatch-item{display:flex;flex-direction:column;align-items:center;gap:9px;font-size:10px;letter-spacing:2px;color:var(--blue-dark)}
+.swatch{width:55px;height:55px;border-radius:50%;border:1px solid #d5cbbd;box-shadow:0 3px 12px rgba(70,60,45,.12)}
+.white{background:#fff}.blue{background:#42658a}
+.gift-image{width:min(100%,330px);max-height:290px;object-fit:cover;margin:15px auto;box-shadow:0 8px 22px rgba(70,60,45,.1)}
+.gift-title{font-family:"Cormorant Garamond",serif;font-size:28px;color:var(--blue-dark);letter-spacing:3px;margin:17px 0}
+.closing-text{font-family:"Great Vibes",cursive;font-size:clamp(38px,10vw,55px);line-height:1.3;color:var(--blue-dark);max-width:550px;margin:20px auto}
+.whatsapp-button{display:inline-block;margin-top:20px;padding:15px 25px;border-radius:30px;background:var(--blue);color:white;text-decoration:none;font-size:10px;letter-spacing:2px;text-transform:uppercase;box-shadow:0 5px 15px rgba(41,71,102,.18);transition:.3s}
+.whatsapp-button:hover{background:var(--blue-dark);transform:translateY(-2px)}
+.footer{color:var(--gold);font-family:"Cormorant Garamond",serif;font-size:20px;margin-top:35px}
+@media(max-width:480px){.cover-frame{height:82vh}.cover-decoration{width:125px}.page{padding:50px 17px}.side-flower{width:65px;opacity:.09}.rings-image{width:135px;height:135px}}
+</style>
 </head>
 <body>
-  <header class="intro" id="portada">
-    <div class="cover-wrap">
-      <div class="cover-sheet">
-        <div class="floral-frame"></div>
 
-        <!-- Ramas botánicas delicadas en azul -->
-        <svg class="cover-botanical top-left" viewBox="0 0 180 190" aria-hidden="true">
-          <g fill="none" stroke="#6685a3" stroke-width="1.35" stroke-linecap="round">
-            <path d="M-8 8 C35 28 34 69 83 88 C113 101 126 132 145 184"/>
-            <path d="M31 36 C10 28 7 13 9 4 C29 7 39 19 31 36Z"/>
-            <path d="M49 55 C54 31 73 24 86 27 C79 48 65 59 49 55Z"/>
-            <path d="M72 78 C48 75 39 89 38 104 C59 104 72 94 72 78Z"/>
-            <path d="M98 103 C105 82 125 77 139 84 C128 103 112 110 98 103Z"/>
-            <path d="M119 137 C100 131 89 142 87 157 C106 160 118 151 119 137Z"/>
-            <path d="M147 173 C151 153 166 146 179 151 C170 169 158 177 147 173Z"/>
-          </g>
-          <g fill="#9aafc3" opacity=".8">
-            <circle cx="28" cy="26" r="4"/><circle cx="73" cy="39" r="4"/>
-            <circle cx="54" cy="91" r="4"/><circle cx="122" cy="92" r="4"/>
-            <circle cx="102" cy="147" r="4"/>
-          </g>
-          <g fill="none" stroke="#b18a4c" stroke-width=".8">
-            <path d="M24 17 q-8 -10 0 -15 q8 5 0 15Z"/><path d="M68 31 q-8 -10 0 -15 q8 5 0 15Z"/>
-          </g>
-        </svg>
-        <svg class="cover-botanical top-right" viewBox="0 0 180 190" aria-hidden="true">
-          <g fill="none" stroke="#6685a3" stroke-width="1.35" stroke-linecap="round">
-            <path d="M-8 8 C35 28 34 69 83 88 C113 101 126 132 145 184"/>
-            <path d="M31 36 C10 28 7 13 9 4 C29 7 39 19 31 36Z"/>
-            <path d="M49 55 C54 31 73 24 86 27 C79 48 65 59 49 55Z"/>
-            <path d="M72 78 C48 75 39 89 38 104 C59 104 72 94 72 78Z"/>
-            <path d="M98 103 C105 82 125 77 139 84 C128 103 112 110 98 103Z"/>
-            <path d="M119 137 C100 131 89 142 87 157 C106 160 118 151 119 137Z"/>
-          </g>
-          <g fill="#9aafc3" opacity=".8"><circle cx="28" cy="26" r="4"/><circle cx="73" cy="39" r="4"/><circle cx="54" cy="91" r="4"/><circle cx="122" cy="92" r="4"/></g>
-        </svg>
-        <svg class="cover-botanical bottom-left" viewBox="0 0 180 190" aria-hidden="true">
-          <g fill="none" stroke="#6685a3" stroke-width="1.35" stroke-linecap="round">
-            <path d="M-8 8 C35 28 34 69 83 88 C113 101 126 132 145 184"/>
-            <path d="M31 36 C10 28 7 13 9 4 C29 7 39 19 31 36Z"/>
-            <path d="M49 55 C54 31 73 24 86 27 C79 48 65 59 49 55Z"/>
-            <path d="M72 78 C48 75 39 89 38 104 C59 104 72 94 72 78Z"/>
-            <path d="M98 103 C105 82 125 77 139 84 C128 103 112 110 98 103Z"/>
-            <path d="M119 137 C100 131 89 142 87 157 C106 160 118 151 119 137Z"/>
-          </g>
-          <g fill="#9aafc3" opacity=".8"><circle cx="28" cy="26" r="4"/><circle cx="73" cy="39" r="4"/><circle cx="54" cy="91" r="4"/><circle cx="122" cy="92" r="4"/></g>
-        </svg>
-        <svg class="cover-botanical bottom-right" viewBox="0 0 180 190" aria-hidden="true">
-          <g fill="none" stroke="#6685a3" stroke-width="1.35" stroke-linecap="round">
-            <path d="M-8 8 C35 28 34 69 83 88 C113 101 126 132 145 184"/>
-            <path d="M31 36 C10 28 7 13 9 4 C29 7 39 19 31 36Z"/>
-            <path d="M49 55 C54 31 73 24 86 27 C79 48 65 59 49 55Z"/>
-            <path d="M72 78 C48 75 39 89 38 104 C59 104 72 94 72 78Z"/>
-            <path d="M98 103 C105 82 125 77 139 84 C128 103 112 110 98 103Z"/>
-            <path d="M119 137 C100 131 89 142 87 157 C106 160 118 151 119 137Z"/>
-          </g>
-          <g fill="#9aafc3" opacity=".8"><circle cx="28" cy="26" r="4"/><circle cx="73" cy="39" r="4"/><circle cx="54" cy="91" r="4"/><circle cx="122" cy="92" r="4"/></g>
-        </svg>
-
-        <div class="cover-title">
-          <p class="cover-kicker">Una historia escrita por Dios</p>
-          <h1 class="cover-names serif">Luigi</h1>
-          <div class="cover-amp">&amp;</div>
-          <h1 class="cover-names serif">Melanie</h1>
-          <p class="cover-date">15 · ENERO</p>
-        </div>
-
-        <div class="fold left"></div>
-        <div class="fold right"></div>
-        <button class="butterfly-trigger" id="openInvitation" aria-label="Abrir invitación tocando la mariposa">
-          <img src="b613e31f91f45bf1616b404bf611406d.jpg" alt="Mariposa azul que abre la invitación">
-        </button>
-        <div class="tap-hint">Tocá la mariposa para abrir</div>
-      </div>
+<section id="portada" aria-label="Portada de la invitación">
+  <span class="sparkle">✧</span><span class="sparkle">✦</span>
+  <span class="sparkle">✧</span><span class="sparkle">✦</span>
+  <span class="sparkle">✧</span><span class="sparkle">✦</span>
+  <div class="cover-frame">
+    <div class="cover-decoration left"></div>
+    <div class="cover-decoration right"></div>
+    <div class="cover-center">
+      <p class="cover-small">Una historia de amor</p>
+      <h1 class="cover-title">Una invitación especial</h1>
+      <button class="butterfly-button" id="openInvitation" aria-label="Tocar la mariposa para abrir la invitación">
+        <img src="b613e31f91f45bf1616b404bf611406d.jpg" alt="Mariposa">
+      </button>
+      <p class="touch-text">Tocá la mariposa para abrir</p>
     </div>
-  </header>
+  </div>
+</section>
 
-  <main class="invitation" id="invitacion">
-    <article class="paper">
-      <section class="section">
-        <p class="eyebrow">Con la bendición de Dios</p>
-        <img class="butterfly-small" src="b613e31f91f45bf1616b404bf611406d.jpg" alt="Mariposa azul">
-        <h2 class="main-script">Estás cordialmente<br>invitado a nuestra boda</h2>
-        <div class="gold-rule"></div>
-        <p class="intro-line">Nos llena de alegría compartir con vos este día tan especial.</p>
-        <img class="ring-photo" src="043a495fe53f09357206d509fc00eeeb.jpg" alt="Alianzas de boda">
-        <p class="names">Luigi <span class="ampersand">&amp;</span> Melanie</p>
-        <p class="date-large">15 DE ENERO</p>
-      </section>
+<main id="invitacion">
+  <section class="page">
+    <div class="side-flower left"></div>
+    <p class="eyebrow">Con mucha alegría queremos invitarte</p>
+    <h2 class="invitation-heading">Estás cordialmente invitado<br>a nuestra boda</h2>
+    <img class="rings-image" src="043a495fe53f09357206d509fc00eeeb.jpg" alt="Alianzas de boda">
+    <h1 class="names">MELANY <span class="ampersand">&amp;</span> LUIGGI</h1>
+    <p class="intro-text">Hay momentos que se convierten en recuerdos para toda la vida, y queremos compartir uno de los más importantes con las personas que forman parte de nuestra historia.</p>
+    <div class="gold-line"></div>
+    <img class="date-flowers" src="NOMBRE-DE-LA-IMAGEN-DEL-RAMO.jpg" alt="Ramo de flores">
+    <p class="date">15 DE ENERO DE 2027</p>
+    <p class="intro-text">¡Nos encantaría que nos acompañes en este día tan especial!</p>
+    <div class="side-flower right"></div>
+  </section>
 
-      <section class="section">
-        <p class="eyebrow">Nuestro para siempre</p>
-        <img class="faith-photo" src="68c2c9e43f0b0a51ef515b36be0fb38a.jpg" alt="Imagen especial para el mensaje de fe">
-        <p class="faith-quote">
-          Dios unió nuestras vidas con amor, escribió nuestra historia con propósito y bendijo este encuentro.
-          Hoy elegimos caminar juntos, amarnos cada día y construir un para siempre que trascienda el tiempo.
-          <strong>Porque lo que Dios une en amor permanece por siempre y para la eternidad.</strong>
-        </p>
-        <img class="butterfly-small" src="b613e31f91f45bf1616b404bf611406d.jpg" alt="Mariposa azul">
-      </section>
+  <section class="page">
+    <p class="eyebrow">Un amor bendecido por Dios</p>
+    <h2 class="section-title">Nuestro para siempre</h2>
+    <img class="faith-image" src="68c2c9e43f0b0a51ef515b36be0fb38a.jpg" alt="Imagen de fe">
+    <p class="love-message">Nuestra historia es un regalo que Dios fue escribiendo con amor. Hoy elegimos unir nuestras vidas, nuestros sueños y nuestros caminos, sabiendo que Él será siempre el centro de nuestro hogar.</p>
+    <p class="love-message">Queremos construir una vida juntos, acompañarnos en cada paso, sostenernos en los días difíciles y agradecer por cada alegría. Que Dios guíe nuestro amor y bendiga cada día de esta nueva etapa.</p>
+    <img class="rings-image" src="043a495fe53f09357206d509fc00eeeb.jpg" alt="Alianzas de matrimonio">
+    <p class="verse">«La cuerda de tres hilos no se rompe fácilmente».</p>
+    <p class="verse-reference">Eclesiastés 4:9-12</p>
+  </section>
 
-      <section class="section">
-        <p class="eyebrow">Queremos compartir este día con vos</p>
-        <h2 class="dress-title">Nuestra celebración</h2>
-        <div class="gold-rule"></div>
-
-        <div class="event">
-          <h3>Ceremonia civil</h3>
-          <p class="event-time">11:00 HS</p>
-          <p>Registro Civil de Wilde<br>Av. Mitre 6470, Wilde</p>
-          <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Mitre+6470+Wilde+Registro+Civil">Ver ubicación</a>
-        </div>
-
-        <div class="event">
-          <h3>Ceremonia Evangélica</h3>
-          <p class="event-time">18:30 HS</p>
-          <p>Iglesia Beth Shaddai<br>Mansilla 5079</p>
-          <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Beth+Shaddai+Mansilla+5079">Ver ubicación</a>
-        </div>
-
-        <div class="event">
-          <h3>Cena y celebración</h3>
-          <p class="event-time">20:00 HS</p>
-          <p>Salón Aruba<br>Cno. Gral. Belgrano 4896<br>Esq. Centenario Uruguayo</p>
-          <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Salon+Aruba+Camino+General+Belgrano+4896+Centenario+Uruguayo">Ver ubicación</a>
-        </div>
-      </section>
-
-      <section class="section">
-        <p class="eyebrow">Una noche para celebrar</p>
-        <h2 class="dress-title">Código de vestimenta</h2>
-        <img class="dress-photo" src="IMG_20261219_132551.jpg" alt="Inspiración para el código de vestimenta">
-        <p class="dress-word">ELEGANTE</p>
-        <p class="dress-copy">
-          Les pedimos amablemente evitar los colores <strong>blanco y azul</strong>,
-          ya que estarán reservados para los novios y el cortejo.
-        </p>
-      </section>
-
-      <section class="section">
-        <p class="eyebrow">Un detalle de cariño</p>
-        <h2 class="gift-title">Regalos</h2>
-        <img class="gift-photo" src="3e1578a7d983fe44a359a7260bca8499.jpg" alt="Imagen de la sección de regalos">
-        <p class="gift-copy">Tu presencia es nuestro mejor regalo. Pero si deseás hacernos un obsequio, te sugerimos:</p>
-        <p class="gift-words">LLUVIA DE SOBRES</p>
-      </section>
-
-      <section class="section">
-        <img class="butterfly-small" src="b613e31f91f45bf1616b404bf611406d.jpg" alt="Mariposa azul">
-        <h2 class="closing">¡Te esperamos!</h2>
-        <p class="closing-note">Será un honor compartir con vos el comienzo de nuestra historia juntos.</p>
-        <div class="gold-rule"></div>
-        <p class="eyebrow">Luigi &amp; Melanie</p>
-        <a class="rsvp-link" href="https://wa.me/5491100000000?text=Hola%21%20Confirmo%20mi%20asistencia%20a%20la%20boda%20de%20Luigi%20y%20Melanie." target="_blank" rel="noopener">Confirmar asistencia</a>
-      </section>
+  <section class="page">
+    <p class="eyebrow">Comienza nuestra historia</p>
+    <h2 class="section-title">Unión civil</h2>
+    <div class="gold-line"></div>
+    <article class="event">
+      <div class="event-icon">♡</div>
+      <h3>Registro Civil</h3>
+      <p class="event-time">11:00 HS</p>
+      <p>Av. Mitre 6470<br>Wilde</p>
+      <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Registro+Civil+Av+Mitre+6470+Wilde" target="_blank" rel="noopener">Cómo llegar</a>
     </article>
-  </main>
+  </section>
 
-  <script>
-    const openButton = document.getElementById("openInvitation");
-    const intro = document.getElementById("portada");
-    const invitation = document.getElementById("invitacion");
+  <section class="page">
+    <p class="eyebrow">Ante la presencia de Dios</p>
+    <h2 class="section-title">Unión evangélica</h2>
+    <div class="gold-line"></div>
+    <article class="event">
+      <div class="event-icon">✝</div>
+      <h3>Iglesia Beth Shaddai</h3>
+      <p class="event-time">18:30 HS</p>
+      <p>Mansilla 5079</p>
+      <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Iglesia+Beth+Shaddai+Mansilla+5079" target="_blank" rel="noopener">Cómo llegar</a>
+    </article>
+  </section>
 
-    openButton.addEventListener("click", () => {
-      if (intro.classList.contains("opened")) return;
-      intro.classList.add("opened");
-      window.setTimeout(() => {
-        invitation.classList.add("visible");
-        invitation.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 1050);
-    });
-  </script>
+  <section class="page">
+    <p class="eyebrow">Celebremos juntos</p>
+    <h2 class="section-title">Recepción</h2>
+    <div class="gold-line"></div>
+    <article class="event">
+      <div class="event-icon">✧</div>
+      <h3>Salón Aruba</h3>
+      <p class="event-time">20:00 HS</p>
+      <p>Camino General Belgrano 4896<br>Esquina Centenario Uruguayo</p>
+      <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Salon+Aruba+Camino+General+Belgrano+4896" target="_blank" rel="noopener">Cómo llegar</a>
+    </article>
+  </section>
+
+  <section class="page">
+    <p class="eyebrow">Para compartir una noche especial</p>
+    <h2 class="section-title">Dress code</h2>
+    <img class="dress-image" src="IMG_20261219_132551.jpg" alt="Vestimenta elegante">
+    <h3 class="dress-word">ELEGANTE</h3>
+    <div class="gold-line"></div>
+    <p class="reserved-text">Les pedimos tener en cuenta que los colores blanco y azul estarán reservados para los novios.</p>
+    <div class="swatches">
+      <div class="swatch-item"><div class="swatch white"></div><span>BLANCO</span></div>
+      <div class="swatch-item"><div class="swatch blue"></div><span>AZUL</span></div>
+    </div>
+  </section>
+
+  <section class="page">
+    <p class="eyebrow">Un detalle de cariño</p>
+    <h2 class="section-title">Regalos</h2>
+    <img class="gift-image" src="3e1578a7d983fe44a359a7260bca8499.jpg" alt="Lluvia de sobres">
+    <h3 class="gift-title">LLUVIA DE SOBRES</h3>
+  </section>
+
+  <section class="page">
+    <div class="gold-line"></div>
+    <p class="closing-text">Esperamos con mucha ilusión compartir nuestro día más importante con vos.</p>
+    <p class="love-message">Gracias por ser parte de nuestra historia y por acompañarnos en el comienzo de esta nueva etapa.</p>
+    <h2 class="section-title">¡Te esperamos!</h2>
+    <a class="whatsapp-button" href="https://wa.me/5491100000000?text=Hola%2C%20confirmo%20mi%20asistencia%20a%20la%20boda%20de%20Melany%20y%20Luiggi." target="_blank" rel="noopener">Confirmar asistencia por WhatsApp</a>
+    <p class="footer">Melany &amp; Luiggi · 15.01.2027</p>
+  </section>
+</main>
+
+<script>
+const openButton = document.getElementById("openInvitation");
+const cover = document.getElementById("portada");
+const invitation = document.getElementById("invitacion");
+
+openButton.addEventListener("click", () => {
+  if (cover.classList.contains("opened")) return;
+  cover.classList.add("opened");
+  window.setTimeout(() => {
+    invitation.classList.add("visible");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, 900);
+});
+</script>
+
 </body>
 </html>
